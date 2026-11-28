@@ -52,19 +52,23 @@ Boshqa joyga yozma. `Kurs-ishi/` va `latex/materiallar/` — FAQAT O'QISH. Boshq
 1. **Adabiyot.** Topshiriqdagi kitoblarning kerakli boblarini o'qi (pdfplumber). Kirill OCR formulalari buzilgan
    bo'lishi mumkin — formulani mantiqan va Python bilan tekshir. O'z so'zing bilan, ilmiy uslubda yoz.
 2. **Internet** (tarmoq bo'lsa): umumiy yoriqnoma 11-bo'lim. Manba, muallif, yil, sahifani hech qachon TO'QIMA.
-3. **Matn.** `manba/tex/bolimlar/` da bo'limlarga bo'lib yoz (`01_kirish.tex`, `02_1_....tex`, ..., `04_adabiyotlar.tex`),
-   `main.tex` ularni `\input` bilan ulaydi. Hajm va tuzilma — yoriqnoma va namuna bo'yicha.
+3. **Matn.** `manba/tex/bolimlar/` da bo'limlarga bo'lib yoz (`01_kirish.tex`, `02_bob1.tex`, `03_bob2.tex`, `04_xulosa.tex`),
+   `main.tex` ularni `\input` bilan ulaydi. Adabiyotlar ro'yxati va `\cite` YO'Q, KIRISH sarlavhasi betda
+   yozilmaydi (yoriqnoma 3, 5-bo'limlar). Hajm va tuzilma — yoriqnoma va namuna bo'yicha.
    Topshiriqdagi mavzuning 15 ta mustaqil masalasining HAMMASI yechiladi. Har bir javobni Python (sympy/numpy)
    bilan tekshir (`manba/hisob/`) va to'plamdagi javob (bo'lsa) bilan solishtir; farqni izohla, yashirma.
-4. **Chizmalar.** Yoriqnomadagi soni; matplotlib (300 dpi, oq fon, rasm ichida sarlavha yo'q, yozuvlar o'zbekcha) yoki TikZ.
-   Har biri matnda `\ref` bilan havola qilinib izohlanadi.
+4. **Chizmalar.** `Kurs-ishi/latex/yoriqnoma.md`, 4-bo'lim bo'yicha: masalaning o'z sonlaridan HISOBLANGAN
+   matplotlib grafiklari (300 dpi, oq fon, tepada formula-sarlavha, o'qlar birliklari bilan, yozuvlar o'zbekcha);
+   **har bir rasm boshqa turdagi** (sxema, epyura, bog'liqlik grafigi, bosim maydoni, 3D, ustunli, kadrlar) —
+   bitta andozadan chiqqan bir xil sxemalar YARAMAYDI (rahbar 2026-11-25 da shu sabab qaytargan). AI rasm ishlatilmaydi.
+   Har biri matnda `\ref` bilan havola qilinib izohlanadi; har PNG'ni ko'rib, fizikasini tekshir.
 5. **Kompilyatsiya.** `manba/tex/` ichida:
    `xelatex -interaction=nonstopmode -halt-on-error -output-directory=../tekshiruv main.tex` — 2 marta
-   (havolalar uchun; adabiyotlar BibTeX bo'lsa orasida `bibtex`). Natija `../tekshiruv/main.pdf` →
+   (mundarija va havolalar uchun). Natija `../tekshiruv/main.pdf` →
    `Familiya_Ism.pdf` qilib talaba papkasi tepasiga nusxala.
 6. **Tekshir.** `Kurs-ishi/latex/yoriqnoma.md`, 7-bo'lim bo'yicha: logni o'qi, har bir betni rasm qilib ko'r,
    topilgan xatoni tuzatib qayta kompilyatsiya qil (5 martagacha).
-7. **Zip.** `manba/tex/` ni (faqat .tex, .bib, rasmlar) `Familiya_Ism_overleaf.zip` qilib joyla.
+7. **Zip** (zaxira; rahbarga faqat PDF beriladi). `manba/tex/` ni (faqat .tex va rasmlar) `Familiya_Ism_overleaf.zip` qilib joyla.
 8. **Tozalash.** `manba/tekshiruv/` ni o'chir (yoki faqat oxirgi .log qoldir).
 9. **Hisobot** `manba/hisobot.md`: nima tayyorlandi; bet, so'z, rasm, formula soni; tekshiruvlar o'tdi/o'tmadi;
    internet manbalari havolasi; muammolar — ochiq, yashirmasdan.

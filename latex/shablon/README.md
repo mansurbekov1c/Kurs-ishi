@@ -1,9 +1,10 @@
 # LaTeX mustaqil ish shabloni
 
-Bu papka muqova, mundarija, ikki bob, xulosa va adabiyotlar tuzilmasini beradi.
-Matn, ikki masala va bibliografik maydonlar — **to’ldirgich**, tayyor talaba ishi
-emas. Yakuniy ishda yo’riqnomadagi 15 ta masala, har biriga alohida rasm,
-5–8 ta tekshirilgan manba va 16–20 bet talablari bajariladi.
+Bu papka muqova, mundarija, ikki bob va xulosa tuzilmasini beradi (adabiyotlar
+ro’yxati yo’q, KIRISH sarlavhasi betda yozilmaydi — rahbar talabi, 2026-11-26).
+Matn va ikki masala — **to’ldirgich**, tayyor talaba ishi emas. Yakuniy ishda
+yo’riqnomadagi 15 ta masala, har biriga alohida (har xil turdagi, hisoblangan)
+rasm va 16–20 bet talablari bajariladi.
 
 1. Papkani **butunligicha** talabaning `manba/tex/` papkasiga nusxalang.
    `asosiy.tex` faylini `main.tex` deb nomlang; boshqa yo’llarni o’zgartirmang.
@@ -21,10 +22,8 @@ emas. Yakuniy ishda yo’riqnomadagi 15 ta masala, har biriga alohida rasm,
    qayta yaratish: `python rasmlar/namuna.py` (matplotlib kerak).
    Kod ishga tushirilgan papkadan qat’i nazar PNGni o’z yoniga yozadi.
    Shablondagi uchta rasm bir xil to’ldirgichni ishlatadi.
-5. `05_adabiyotlar.tex`dagi maydonlarni haqiqiy bibliografik ma’lumotlar bilan
-   almashtiring; mos `\cite{...}` havolalarini matnda saqlang.
-   `Лойцянский` yozuvi kirill shriftini tekshirish uchun berilgan,
-   tayyor bibliografik yozuv hisoblanmaydi.
+5. Adabiyotlar ro’yxati va `\cite{...}` havolalari ishlatilmaydi; qaysi ma’lumot
+   qaysi kitobdan olingani `manba/manbalar.md` da qayd etiladi.
 
 Shu papkada kompilyatsiya (havolalar va mundarija uchun ikki marta):
 

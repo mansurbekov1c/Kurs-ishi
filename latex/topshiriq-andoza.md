@@ -6,7 +6,7 @@ Maydonlarni o'ylab topma: berilmagan narsa uchun yoriqnomadagi standart qiymat y
 # Topshiriq — [Familiya Ism] (LaTeX)
 
 Quyidagi vazifani `latex/AGENTS.md` (→ `Kurs-ishi/latex/codex.md`) va `Kurs-ishi/latex/yoriqnoma.md` bo'yicha bajar.
-Natija: `talabalar/[N.Familiya_Ism]/[Familiya_Ism].pdf` va `[Familiya_Ism]_overleaf.zip`.
+Natija: `talabalar/[N.Familiya_Ism]/[Familiya_Ism].pdf` (rahbarga shu beriladi) va zaxira `[Familiya_Ism]_overleaf.zip`.
 Shablon: `../Kurs-ishi/latex/shablon/asosiy.tex` (bo'lsa).
 
 ## Talaba
@@ -39,7 +39,10 @@ Papka: `materiallar/adabiyotlar/[..]`
 |---|---|---|
 | [..] | [..] | [..] |
 
-Ro'yxatga yoziladigan satrlar — `adabiyotlar-royxati.md` dagi ustundan aynan olinadi.
+Bu kitoblar faqat mazmun manbai: ishda adabiyotlar ro'yxati va `[N]` havolalar YO'Q (yoriqnoma 5-bo'lim);
+qaysi ma'lumot qaysi kitobdan — `manba/manbalar.md` da.
 
 ## Mavzuga xos talablar
-[Masalan: raqamli misollar Python bilan; chizmalar TikZ'da; o'qituvchi talabi: ...]
+[Masalan: raqamli misollar Python bilan; o'qituvchi talabi: ...]
+Rasmlar — yoriqnoma 4-bo'lim: har bir masalaga o'z sonlaridan hisoblangan, har xil turdagi grafik.
+Har bir rasm uchun qisqa reja yoz (masala → grafik turi), bir turi ketma-ket takrorlanmasin.
