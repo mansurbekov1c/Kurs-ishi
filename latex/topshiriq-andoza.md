@@ -44,5 +44,5 @@ qaysi ma'lumot qaysi kitobdan — `manba/manbalar.md` da.
 
 ## Mavzuga xos talablar
 [Masalan: raqamli misollar Python bilan; o'qituvchi talabi: ...]
-Rasmlar — yoriqnoma 4-bo'lim: har bir masalaga o'z sonlaridan hisoblangan, har xil turdagi grafik.
-Har bir rasm uchun qisqa reja yoz (masala → grafik turi), bir turi ketma-ket takrorlanmasin.
+Rasmlar — yoriqnoma 4-bo'lim: har bir masalaga uning SHARTI sxemasi (qurilma, berilganlar, `?` bilan
+topiladiganlar), yechim grafigi emas; tartib shart → sxema → yechim. Mundarija va alohida kirish yo'q, o'nli vergul.

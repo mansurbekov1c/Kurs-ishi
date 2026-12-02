@@ -1,10 +1,11 @@
 # LaTeX mustaqil ish shabloni
 
-Bu papka muqova, mundarija, ikki bob va xulosa tuzilmasini beradi (adabiyotlar
-ro’yxati yo’q, KIRISH sarlavhasi betda yozilmaydi — rahbar talabi, 2026-11-26).
+Bu papka muqova, ikki bob va xulosa tuzilmasini beradi (mundarija, alohida KIRISH
+va adabiyotlar ro’yxati yo’q; kirish matni I BOB sarlavhasi ostida; o’nli vergul —
+rahbar talablari, 2026-11-26 va 2026-12-02).
 Matn va ikki masala — **to’ldirgich**, tayyor talaba ishi emas. Yakuniy ishda
-yo’riqnomadagi 15 ta masala, har biriga alohida (har xil turdagi, hisoblangan)
-rasm va 16–20 bet talablari bajariladi.
+yo’riqnomadagi 15 ta masala, har biriga o’z SHARTI sxemasi (`\shartrasm`, shartdan
+keyin, Yechishdan oldin) va 16–20 bet talablari bajariladi.
 
 1. Papkani **butunligicha** talabaning `manba/tex/` papkasiga nusxalang.
    `asosiy.tex` faylini `main.tex` deb nomlang; boshqa yo’llarni o’zgartirmang.
@@ -16,16 +17,17 @@ rasm va 16–20 bet talablari bajariladi.
 3. `bolimlar/*.tex` ichidagi to’ldirgichlarni almashtiring. Bobni
    `\bob{BOSH HARFLARDAGI NOM}`, bo’limni `\subsection{Nomi}` bilan kiriting.
    Formula uchun `equation`, havola uchun `\eqref{eq:...}` ishlating.
-   Yangi rasm/jadvalga takrorlanmaydigan `\label` bering; rasm `\caption`i
-   tasvirdan keyin, jadvalniki `tabular`dan oldin yoziladi.
-4. `rasmlar/namuna.png`ni o’z chizmangiz bilan almashtiring. Namuna grafigini
+   Yangi rasm/jadvalga takrorlanmaydigan `\label` bering; I bobdagi rasm `\caption`i
+   tasvirdan keyin, jadvalniki `tabular`dan oldin yoziladi. Masala sxemasi
+   `\shartrasm{mNN}` — raqamsiz, nomsiz; sarlavha+shart+sxema `samepage` ichida.
+4. `rasmlar/namuna.png`ni o’z chizmalaringiz bilan almashtiring. Namuna grafigini
    qayta yaratish: `python rasmlar/namuna.py` (matplotlib kerak).
    Kod ishga tushirilgan papkadan qat’i nazar PNGni o’z yoniga yozadi.
    Shablondagi uchta rasm bir xil to’ldirgichni ishlatadi.
 5. Adabiyotlar ro’yxati va `\cite{...}` havolalari ishlatilmaydi; qaysi ma’lumot
    qaysi kitobdan olingani `manba/manbalar.md` da qayd etiladi.
 
-Shu papkada kompilyatsiya (havolalar va mundarija uchun ikki marta):
+Shu papkada kompilyatsiya (havolalar uchun ikki marta):
 
 ```powershell
 xelatex -interaction=nonstopmode -halt-on-error asosiy.tex
@@ -56,8 +58,8 @@ papka tuzilishi bilan yuklang (yoki shu fayllardan ZIP tayyorlang). Asosiy hujja
 sifatida `main.tex`, kompilyator sifatida **XeLaTeX** tanlang. PNG tayyor bo’lgani
 uchun Overleaf’da Pythonni ishga tushirish shart emas; repo yoki logoga havola yo’q.
 
-PDFning barcha betlarini tekshiring: muqova raqamsiz, mundarija 2-betda;
-o’zbekcha va kirill harflar to’liq; formulalar va rasm/jadval raqamlari uzluksiz;
-mundarija havolalari to’g’ri. Muqovadagi uzun maydonlar sig’ishini ham ko’ring.
+PDFning barcha betlarini tekshiring: muqova raqamsiz, I BOB 2-betda;
+o’zbekcha va kirill harflar to’liq; formulalar va jadval raqamlari uzluksiz;
+o’nli kasrlar vergul bilan. Muqovadagi uzun maydonlar sig’ishini ham ko’ring.
 Topshirishdan oldin kompilyatsiya yordamchi fayllarini (`.aux`, `.log`, `.toc`,
 `.out`, `.pdf`) manba papkasidan olib tashlang.

@@ -12,6 +12,8 @@
 \usepackage{graphicx}
 \usepackage[labelsep=period,justification=centering]{caption}
 \usepackage[normalem]{ulem}
+% O'nli kasrlarda vergul (rahbar qabul qilgan namuna, 2026-12-02): $2,4$.
+\usepackage{icomma}
 
 \onehalfspacing
 \setlength{\parindent}{1.25cm}
@@ -21,12 +23,16 @@
 \tolerance=2000
 \pagestyle{plain}
 \graphicspath{{rasmlar/}}
-\renewcommand{\contentsname}{MUNDARIJA}
 \renewcommand{\refname}{FOYDALANILGAN ADABIYOTLAR}
 \renewcommand{\figurename}{Rasm}
 \renewcommand{\tablename}{Jadval}
 \captionsetup{font=normalsize}
 \captionsetup[table]{position=top}
+% Masala sharti sxemasi: suzmaydi, raqamsiz/nomsiz; shartdan keyin, Yechishdan oldin (rahbar talabi, 2026-12-02).
+\newcommand{\shartrasm}[2][0.62]{%
+  \par\nopagebreak\vspace{4pt}
+  {\centering\includegraphics[width=#1\textwidth]{#2.png}\par}
+  \vspace{4pt}\par}
 
 % Boblar rim, bo’limlar arab raqamida; boshqa hisoblagichlar uzluksiz.
 \renewcommand{\thesection}{\Roman{section} BOB.}
@@ -56,7 +62,7 @@
 \input{malumot.tex}
 
 \begin{document}
-% titlepage muhiti ishlatilmaydi: muqova 1, mundarija 2 deb sanaladi.
+% titlepage muhiti ishlatilmaydi: muqova 1, I BOB 2-bet deb sanaladi.
 \thispagestyle{empty}
 \begin{center}
   {\bfseries O’ZBEKISTON RESPUBLIKASI TA’LIM VA ILM FAN VAZIRLIGI\par}
@@ -91,8 +97,7 @@
 \end{center}
 \clearpage
 
-\tableofcontents
-\input{bolimlar/01_kirish.tex}
+% Mundarija va alohida KIRISH yo'q (rahbar talabi, 2026-12-02): kirish matni I BOB sarlavhasi ostida.
 \input{bolimlar/02_bob1.tex}
 \input{bolimlar/03_bob2.tex}
 \input{bolimlar/04_xulosa.tex}

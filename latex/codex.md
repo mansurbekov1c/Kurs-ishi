@@ -52,19 +52,20 @@ Boshqa joyga yozma. `Kurs-ishi/` va `latex/materiallar/` — FAQAT O'QISH. Boshq
 1. **Adabiyot.** Topshiriqdagi kitoblarning kerakli boblarini o'qi (pdfplumber). Kirill OCR formulalari buzilgan
    bo'lishi mumkin — formulani mantiqan va Python bilan tekshir. O'z so'zing bilan, ilmiy uslubda yoz.
 2. **Internet** (tarmoq bo'lsa): umumiy yoriqnoma 11-bo'lim. Manba, muallif, yil, sahifani hech qachon TO'QIMA.
-3. **Matn.** `manba/tex/bolimlar/` da bo'limlarga bo'lib yoz (`01_kirish.tex`, `02_bob1.tex`, `03_bob2.tex`, `04_xulosa.tex`),
-   `main.tex` ularni `\input` bilan ulaydi. Adabiyotlar ro'yxati va `\cite` YO'Q, KIRISH sarlavhasi betda
-   yozilmaydi (yoriqnoma 3, 5-bo'limlar). Hajm va tuzilma — yoriqnoma va namuna bo'yicha.
+3. **Matn.** `manba/tex/bolimlar/` da bo'limlarga bo'lib yoz (`02_bob1.tex`, `03_bob2.tex`, `04_xulosa.tex`),
+   `main.tex` ularni `\input` bilan ulaydi. Mundarija, alohida KIRISH (kirish matni I BOB sarlavhasi ostida,
+   maqsad/vazifalarsiz), adabiyotlar ro'yxati va `\cite` YO'Q; o'nli kasr vergul bilan (yoriqnoma 1, 3, 5-bo'limlar).
+   Hajm va tuzilma — yoriqnoma va namuna bo'yicha.
    Topshiriqdagi mavzuning 15 ta mustaqil masalasining HAMMASI yechiladi. Har bir javobni Python (sympy/numpy)
    bilan tekshir (`manba/hisob/`) va to'plamdagi javob (bo'lsa) bilan solishtir; farqni izohla, yashirma.
-4. **Chizmalar.** `Kurs-ishi/latex/yoriqnoma.md`, 4-bo'lim bo'yicha: masalaning o'z sonlaridan HISOBLANGAN
-   matplotlib grafiklari (300 dpi, oq fon, tepada formula-sarlavha, o'qlar birliklari bilan, yozuvlar o'zbekcha);
-   **har bir rasm boshqa turdagi** (sxema, epyura, bog'liqlik grafigi, bosim maydoni, 3D, ustunli, kadrlar) —
-   bitta andozadan chiqqan bir xil sxemalar YARAMAYDI (rahbar 2026-11-25 da shu sabab qaytargan). AI rasm ishlatilmaydi.
-   Har biri matnda `\ref` bilan havola qilinib izohlanadi; har PNG'ni ko'rib, fizikasini tekshir.
+4. **Chizmalar.** `Kurs-ishi/latex/yoriqnoma.md`, 4-bo'lim bo'yicha: har masalaga uning SHARTI sxemasi
+   (qurilma + berilganlar son bilan + topiladiganlar `?` bilan), yechim grafigi EMAS (rahbar 2026-12-02).
+   matplotlib, 300 dpi, ramka ichida sarlavha, raqam/caption yo'q; LaTeX'da shartdan keyin `\shartrasm{mNN}`,
+   keyin Yechish. Matnda "N-rasmda" havolasi yo'q. AI rasm ishlatilmaydi. Har PNG'ni ko'rib, yorliqlar ustma-ust
+   tushmaganini va shart bilan mosligini tekshir.
 5. **Kompilyatsiya.** `manba/tex/` ichida:
    `xelatex -interaction=nonstopmode -halt-on-error -output-directory=../tekshiruv main.tex` — 2 marta
-   (mundarija va havolalar uchun). Natija `../tekshiruv/main.pdf` →
+   (havolalar uchun). Natija `../tekshiruv/main.pdf` →
    `Familiya_Ism.pdf` qilib talaba papkasi tepasiga nusxala.
 6. **Tekshir.** `Kurs-ishi/latex/yoriqnoma.md`, 7-bo'lim bo'yicha: logni o'qi, har bir betni rasm qilib ko'r,
    topilgan xatoni tuzatib qayta kompilyatsiya qil (5 martagacha).

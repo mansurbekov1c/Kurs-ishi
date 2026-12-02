@@ -5,7 +5,10 @@ LaTeX bo'limi Word kurs ishlaridan alohida: o'z adabiyotlari, namunasi va talaba
 Rahbarga **faqat PDF** beriladi; Overleaf zip — zaxira (so'ralsa beriladi, tuzatishlar uchun saqlanadi).
 Bu qoidalar namuna (`latex/materiallar/namuna/Shirin Latex.pdf`, 2026-11-24 o'lchangan) asosida yozilgan
 va rahbar (Sharipova Sh.) talablari bilan 2026-11-28 da yangilangan (muqova tartibi, KIRISH sarlavhasi,
-adabiyotlar ro'yxati yo'q, rasmlar) — namuna bilan farq qilsa, SHU fayl ustun.
+adabiyotlar ro'yxati yo'q, rasmlar). **2026-12-02:** rahbar izohlari va o'qituvchi QABUL QILGAN namuna
+(`latex/materiallar/namuna/Otanazarova_Gidrostatik_bosim.pdf`) bo'yicha yana yangilandi: mundarija yo'q,
+alohida kirish yo'q, rasmlar = masala SHARTI sxemasi, tartib shart → rasm → yechim, o'nli vergul.
+Uslub (rasmlar ko'rinishi) uchun asosiy namuna — Otanazarova. Namuna bilan farq qilsa, SHU fayl ustun.
 Bu yerda yozilmagan mazmun qoidalari (til, ilmiy uslub, adabiyotlar haqiqiyligi) — umumiy
 `qoidalar/yoriqnoma.md` (11, 12-bo'limlar) dan olinadi. Muqova, format va tuzilma — FAQAT shu fayldan.
 
@@ -26,7 +29,8 @@ Bu yerda yozilmagan mazmun qoidalari (til, ilmiy uslub, adabiyotlar haqiqiyligi)
 | Qator oralig'i | 1,5 (`setspace`, `\onehalfspacing`; 12 pt da qatorlar orasi ~18 pt) |
 | Xatboshi | 1,25 sm, birinchi xatboshi ham chekinadi (`indentfirst`) |
 | Tekislash | ikki tomonlama |
-| Sahifa raqami | pastda, markazda; muqovada ko'rinmaydi, lekin sanaladi (MUNDARIJA = 2-bet) |
+| Sahifa raqami | pastda, markazda; muqovada ko'rinmaydi, lekin sanaladi (I BOB = 2-bet) |
+| O'nli kasr | **vergul**: `2,4 m`, `0,62` (namunadagidek); preambulada `\usepackage{icomma}`, formulada `$h=2,4\,\mathrm m$` |
 | Header | yo'q |
 | Tutuq belgisi | butun ishda bitta: ’ (U+2019), namunadagidek — `O’zbekiston`, `ko’rinishda` |
 
@@ -54,10 +58,8 @@ Standart qiymatlar (anketada boshqacha bo'lmasa): fakultet — Fizika-matematika
 ## 3. Tuzilma
 
 ```
-MUNDARIJA                                   ← bet raqamli, nuqtali (\tableofcontents)
-KIRISH                                      ← ~1 bet; betda SARLAVHASIZ (mundarijada satri bor)
-I BOB. [MAVZU] NAZARIYASI                   ← 3–4 bet
-   1.1. ...   1.2. ...   1.3. ...
+I BOB. [MAVZU] NAZARIYASI                   ← 2-betdan; sarlavha ostida avval kirish matni (2–3 xatboshi),
+   1.1. ...   1.2. ...   1.3. ...              keyin bo'limlar; jami 3–5 bet
 II BOB. MASALALAR YECHIMI
    2.1. Masalalar yechimlari                ← 15 masala, ~9–11 bet
    2.2. Natijalar jamlanmasi                ← javoblar jadvali
@@ -65,20 +67,22 @@ XULOSA                                      ← ~1 bet (ish shu bilan tugaydi)
 ```
 
 - **FOYDALANILGAN ADABIYOTLAR bo'limi YO'Q** (rahbar talabi, 2026-11-26) — 5-bo'limga qara.
-- Har bir bob (KIRISH, I BOB, II BOB, XULOSA) yangi betdan; sarlavha qalin, bosh harflarda
-  (`\large`, ~14 pt). Bo'lim sarlavhasi `1.1. Nomi` — qalin, 12–14 pt, chapda.
-- **KIRISH sarlavhasi betda yozilmaydi** (rahbar talabi, 2026-11-26): 3-bet to'g'ridan-to'g'ri matn bilan
-  boshlanadi; mundarijada `KIRISH ... 3` satri qoladi (`\addcontentsline` bilan, `\section*` siz).
-- **KIRISH:** mavzuning ahamiyati (2–3 xatboshi), `Mustaqil ishning maqsadi — ...`,
-  `Mustaqil ishning vazifalari:` raqamlangan ro'yxat (oxirgisi: "o’quv qo’llanmadagi mustaqil ishlash
-  uchun berilgan 15 ta masalani yechish").
+- **MUNDARIJA YO'Q** (rahbar talabi, 2026-12-02: "mundarija kerak emas"): `\tableofcontents` ishlatilmaydi.
+- **Alohida KIRISH YO'Q** (rahbar talabi, 2026-12-02): kirish mazmuni — mavzuning ahamiyati, 2–3 xatboshi —
+  "I BOB. ... NAZARIYASI" sarlavhasi ostida, 1.1 dan oldin yoziladi. "Mustaqil ishning maqsadi",
+  "vazifalari" ro'yxati va "Ish ikki bobdan iborat..." kabi reja gaplari YOZILMAYDI.
+- Har bir bob (I BOB, II BOB, XULOSA) yangi betdan; sarlavha qalin, bosh harflarda
+  (`\large`, ~14 pt). Bo'lim sarlavhasi `1.1. Nomi` — qalin, 12–14 pt, chapda. Bob ichida bo'limlar
+  orasiga `\newpage` qo'yilmaydi (bet yarim bo'sh qoladi).
 - **I BOB:** 3 ta bo'lim; ta'riflar, keltirib chiqarishlar, raqamlangan formulalar, kerak bo'lsa jadval
   va rasm (masalan, asosiy oqimlar jadvali, superpozitsiya rasmi). Matnda `[1, 3]` kabi havolalar YO'Q.
-- **2.1:** kichik kirish (1–2 jumla: rasmlarda nima ko'rsatilgan), keyin har bir masala:
+- **2.1:** kichik kirish (1–2 jumla: har bir masala sharti sxemada ko'rsatilgan), keyin har bir masala
+  **shu tartibda** (rahbar talabi, 2026-12-02):
   - `**N-masala.**` + shart (qo'llanmadagi shartni o'z so'zi bilan, ma'nosini o'zgartirmay);
+  - **shart sxemasi** — darhol shartdan keyin (4-bo'lim), raqamsiz va nomsiz;
   - `*Yechish.*` — bosqichma-bosqich, I bobdagi formulalarga `(2) dan` kabi havola bilan;
-  - `**Javob:**` — yakuniy natija, birliklari bilan;
-  - **har bir masalaga bitta rasm** (4-bo'lim talablari bo'yicha), nomi rasm ostida.
+  - `**Javob:**` — yakuniy natija, birliklari bilan.
+  Sarlavha + shart + sxema bitta betda turadi (`samepage`), shart bet chegarasida bo'linmaydi.
   - Qo'llanma javobi bilan farq chiqsa — `*Izoh.*` bilan sababi (namunadagi 9-masala kabi).
 - **2.2:** jadval `№ | Javob | Qo’llanma bilan` — 15 qator, oxirgi ustunda "mos" yoki farq izohi.
   Qo'llanmada javoblar jadvali bo'lsa (to'plam oxirida), solishtirish shu bilan qilinadi.
@@ -89,30 +93,28 @@ XULOSA                                      ← ~1 bet (ish shu bilan tugaydi)
 - Alohida formulalar `equation` (raqam o'ng chetda), **butun ish bo'yicha ketma-ket (1), (2), ...**;
   havola `(\ref{...})` — matnda "(2) dan", "(3) ga ko’ra". Masala yechimidagi oraliq formulalar raqamsiz
   (`\[ ... \]` yoki matn ichida). Hisoblashlar matn ichida `$...$`.
-- Rasm nomi rasm **ostida**, markazda: `Rasm N. Nomi` — butun ish bo'yicha ketma-ket
-  (`\figurename{Rasm}`, ajratuvchi nuqta). Masala rasmlarida: `Rasm 7. 6-masala: erkin uyurma`.
 - Jadval nomi jadval **ustida**: `Jadval N. Nomi`.
-- **Rasmlar — masalaning O'Z sonlaridan HISOBLANGAN ilmiy grafiklar** (rahbar 2026-11-25 da "rasmlar oddiy,
-  bir xil" deb qaytargan; 2-talaba ishida tuzatilgan):
-  - qo'lda chizilgan andoza-sxema (hamma masalada bir xil idish + qiya chiziq) YARAMAYDI; AI rasm ham ishlatilmaydi;
-  - geometriya masalaning haqiqiy o'lchamlarida, masshtabda; o'qlar raqamli shkala va birliklar bilan
-    (`x, m`, `p, kPa`, `a, m/s²`); kerakli nuqtalar son qiymati bilan belgilanadi;
-  - **har bir rasm boshqa turdagi grafik** va masalaga mos: transport/qurilma sxemasi (sisterna, lift, vagon,
-    raketa, platforma), bosim epyurasi, kattalikning parametrga bog'liqlik grafigi, sirtlar oilasi, bosim
-    maydoni (`contourf`), 3D sirt, ustunli diagramma, ketma-ket kadrlar (subplot) — bir turi ketma-ket takrorlanmasin;
-    rang xaritalari ham har xil;
-  - rasm tepasida qisqa formula-sarlavha (namunadagidek, masalan `L = 2 m, a = 1,962 m/s²: tg α = 0,2`),
-    legenda pastda; shrift serif + `mathtext.fontset=cm`, yozuvlar o'zbekcha;
-  - matplotlib, 300 dpi, oq fon; eni matn enining ~60–80%; fizika tekshiriladi (tezlanishda sath orqa,
-    tormozlanishda old devorda ko'tariladi va h.k.).
-  Potensial oqim mavzularida: oqim chiziqlari (ψ = const) ko'k, ekvipotensiallar (φ = const)
-  qizil uzuq chiziq, legenda pastda; maxsus nuqtalar (turg'unlik nuqtasi va h.k.) belgilanadi.
-- Rasm sig'masa keyingi betga o'tadi (`[htbp]`), lekin bet o'rtasida katta bo'sh joy qolmasin.
+- **Masala rasmi = masala SHARTI sxemasi, YECHIMI EMAS** (rahbar talabi, 2026-12-02; 2026-11-25 dagi
+  "hisoblangan grafiklar" qoidasi BEKOR). Namuna: `Otanazarova_Gidrostatik_bosim.pdf`.
+  - Masalada tasvirlangan qurilma/vaziyat chiziladi (idish, quvur, Venturi, manometr, Pito naychasi,
+    sifon, nasos, mo'ri, bino va h.k.) — shu masalaga xos, boshqa masalaniki bilan bir xil andoza emas;
+  - sxemada shartdagi **berilgan kattaliklar** son qiymati bilan (oq ramkali yorliq) va **topilishi kerak
+    bo'lganlar** `?` bilan (`v = ?`, `Q = ?`); o'lchamlar ikki uchli strelka bilan; atmosfera bosimi qizil
+    strelkalar, oqim yo'nalishi ko'k strelka; taqqoslash tekisligi `0–0`;
+  - yechim natijasi, grafik, o'q-shkala va legenda YO'Q; javob sonlari sxemaga yozilmaydi;
+  - rasm tepasida — ramka ichida qisqa sarlavha (masala nomi), rasm raqami va `\caption` YO'Q;
+    matnda "N-rasmda ..." havolalar YO'Q;
+  - matplotlib, 300 dpi, och bej yumaloq ramka, shrift CMU Serif + `mathtext.fontset=cm`, yozuvlar o'zbekcha,
+    o'nli vergul; eni matn enining ~60%; yorliqlar ustma-ust tushmasin, ramkadan chiqmasin (har PNG ko'riladi);
+  - LaTeX'da suzmaydigan makro: shartdan keyin `\shartrasm{mNN}` (shablonda bor). AI rasm ishlatilmaydi.
+- I bobdagi nazariy rasm (bo'lsa) — oddiy `figure`, ostida `Rasm N. Nomi` (`\figurename{Rasm}`).
+- Shart bloki sig'masa keyingi betga o'tadi va bet oxirida bo'sh joy qolishi mumkin — bu qabul qilinadi
+  (tartib talabi), lekin bet yarmidan ko'p bo'sh qolsa, rasm enini kichraytirib tekshiriladi.
 
 ## 5. Adabiyotlar
 
 - **Ishda adabiyotlar ro'yxati YOZILMAYDI va matnda `[1, 2]` havolalar QO'YILMAYDI** (rahbar talabi,
-  2026-11-26). `thebibliography`, `\cite` ishlatilmaydi; MUNDARIJA XULOSA bilan tugaydi.
+  2026-11-26). `thebibliography`, `\cite` ishlatilmaydi; ish XULOSA bilan tugaydi.
 - Adabiyotlar baribir **mazmun manbai** sifatida o'qiladi: amaliy to'plam (`3_mex`) va Xudoynazarov darsligi
   albatta; qo'shimcha klassik darsliklar — faqat haqiqiyligi tekshirilganlari (umumiy yoriqnoma, 11-bo'lim).
 - Qaysi ta'rif/formula/masala qaysi kitobdan (kitob, §, bet) — `manba/manbalar.md` da yoziladi (ichki hisob,
@@ -135,10 +137,11 @@ XULOSA                                      ← ~1 bet (ish shu bilan tugaydi)
 1. Kompilyatsiya logida xato (`!`) yo'q; `undefined references`, `Missing character`, `Overfull \hbox`
    (> 5pt) yo'q yoki hisobotda izohlangan.
 2. Har bir bet rasm qilib ko'rib chiqiladi: matn chetdan chiqmagan, bo'sh/yarim bo'sh bet yo'q
-   (bob oxiridan tashqari), sarlavha bet oxirida yolg'iz qolmagan, rasm nomi ostida, formulalar to'g'ri.
-3. Bet soni 16–20; 15 masalaning hammasi yechilgan, har birida rasm va javob; 2.2-jadvalda 15 qator.
+   (bob oxiridan tashqari), sarlavha bet oxirida yolg'iz qolmagan, shart sxemadan ajralmagan, formulalar to'g'ri.
+3. Bet soni 16–20; 15 masalaning hammasi yechilgan, har birida shart → sxema → yechim → javob; 2.2-jadvalda 15 qator.
 4. Har bir masala javobi Python bilan tekshirilgan va qo'llanma javobi (bo'lsa) bilan solishtirilgan.
-5. Muqova ma'lumotlari `malumot.md` bilan bir xil; MUNDARIJA bet raqamlari to'g'ri.
-6. Adabiyotlar ro'yxati va `[N]` havolalar yo'q; KIRISH sarlavhasi betda yo'q; muqovada Bajardi bloki fan
-   nomidan oldin; rasmlar 4-bo'lim bo'yicha har xil va hisoblangan.
+5. Muqova ma'lumotlari `malumot.md` bilan bir xil.
+6. Mundarija, alohida KIRISH, maqsad/vazifalar gaplari, adabiyotlar ro'yxati va `[N]` havolalar yo'q;
+   muqovada Bajardi bloki fan nomidan oldin; masala rasmlari shart sxemalari (yechim grafigi emas);
+   o'nli kasrlar vergul bilan (matnda ham, rasmlarda ham).
 7. `manba/tex/` alohida papkada mustaqil kompilyatsiya bo'ladi (Overleaf zip uchun).
