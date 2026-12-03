@@ -35,9 +35,10 @@ Word kurs ishlari tartibi (`kurs_ishi/CLAUDE.md`) bilan bir xil, faqat papkalar 
 ### Codex buyrug'i (`kurs_ishi` papkasida — `latex/` da EMAS)
 
 ```
-codex exec -m gpt-6.1-sol -c model_reasoning_effort=high -c windows.sandbox=unelevated --sandbox workspace-write --add-dir "C:\Users\abdul\AppData\Roaming\MiKTeX" --add-dir "C:\Users\abdul\AppData\Local\MiKTeX" --skip-git-repo-check -o latex/talabalar/N.Familiya_Ism/manba/codex-oxirgi-xabar.txt "Kurs-ishi/latex/codex.md ni to'liq o'qi (kurs_ishi/AGENTS.md bu vazifaga tegishli emas), keyin latex/talabalar/N.Familiya_Ism/topshiriq.md dagi vazifani unga ko'ra oxirigacha bajar."
+codex exec -m gpt-6.1-sol -c model_reasoning_effort=high -c windows.sandbox=unelevated --sandbox workspace-write --add-dir "$env:APPDATA\MiKTeX" --add-dir "$env:LOCALAPPDATA\MiKTeX" --skip-git-repo-check -o latex/talabalar/N.Familiya_Ism/manba/codex-oxirgi-xabar.txt "Kurs-ishi/latex/codex.md ni to'liq o'qi (kurs_ishi/AGENTS.md bu vazifaga tegishli emas), keyin latex/talabalar/N.Familiya_Ism/topshiriq.md dagi vazifani unga ko'ra oxirigacha bajar."
 ```
 
+- Buyruq PowerShell sintaksisida; Git Bash'da `--add-dir` yo'llari: `"$APPDATA/MiKTeX"` va `"$LOCALAPPDATA/MiKTeX"`.
 - Nega `kurs_ishi` da: Codex'ning odatiy (elevated) Windows sandbox'i ish papkasidan tashqarini o'qiy olmadi
   (2026-11-24); qoidalar `Kurs-ishi/` da, adabiyotlar `latex/materiallar/` da — hammasi `kurs_ishi` ichida.
 - **`-c windows.sandbox=unelevated` va ikkala `--add-dir` SHART** (2026-11-24 sinovdan o'tgan). Odatiy sandbox

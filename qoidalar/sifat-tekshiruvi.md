@@ -22,7 +22,7 @@
 
 Yakuniy tekshiruvni va PDF'ni foydalanuvchi o'zi Word'da qiladi. Claude faqat .docx ni yig'adi va
 LibreOffice bilan yuqoridagi tekshiruvni bajaradi — kompyuterda Word'ni ochib tekshirmaydi.
-Sinov (Abdullayeva Lobar, 2026-10-01): LibreOffice PDF Word PDF bilan bir xil emas — shriftlar
+Sinov (birinchi talaba ishi, 2026-10-01): LibreOffice PDF Word PDF bilan bir xil emas — shriftlar
 almashadi (Liberation Serif, OpenSymbol), formulalar kichikroq, qator va bet bo'linishlari farq
 qiladi. Shuning uchun yakuniy PDF'ni foydalanuvchi Word'da ("Save As → PDF") yasaydi; LibreOffice
 PDF faqat ichki tekshiruv uchun (`manba/tekshiruv/`).

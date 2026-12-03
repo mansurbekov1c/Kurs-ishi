@@ -4,6 +4,9 @@ Bu repo talabalar uchun kurs ishi tayyorlashning umumiy qoidalari, shabloni va W
 dasturini saqlaydi. Ish papkasi — bitta yuqoridagi `kurs_ishi/` (u yerdagi kichik `CLAUDE.md` ga qara).
 
 **Muhim:** bu repoga talaba ismlari, matnlari, tayyor fayllar va adabiyotlar yozilmaydi.
+Repo OCHIQ (public). Qoida yozganda ham ism-familiya ishlatilmaydi: namuna fayl nomi o'rniga uning mavzusi
+("Gidrostatik bosim" namunasi), sinov talabasi o'rniga "birinchi talaba ishi", rahbar o'rniga "rahbar";
+kompyuter yo'llari `C:\Users\<ism>` emas, `%LOCALAPPDATA%` / `$env:APPDATA` ko'rinishida.
 
 ## Umumiy talablar
 

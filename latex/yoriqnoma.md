@@ -3,12 +3,12 @@
 LaTeX bo'limi Word kurs ishlaridan alohida: o'z adabiyotlari, namunasi va talabalari bor
 (`kurs_ishi/latex/`). Natija — **PDF** (XeLaTeX) va Overleaf'ga yuklasa bo'ladigan `.tex` manba.
 Rahbarga **faqat PDF** beriladi; Overleaf zip — zaxira (so'ralsa beriladi, tuzatishlar uchun saqlanadi).
-Bu qoidalar namuna (`latex/materiallar/namuna/Shirin Latex.pdf`, 2026-11-24 o'lchangan) asosida yozilgan
-va rahbar (Sharipova Sh.) talablari bilan 2026-11-28 da yangilangan (muqova tartibi, KIRISH sarlavhasi,
+Bu qoidalar birinchi namuna ("Tezlik potensiali" mustaqil ishi, `latex/materiallar/namuna/`, 2026-11-24 o'lchangan)
+asosida yozilgan va rahbar talablari bilan 2026-11-28 da yangilangan (muqova tartibi, KIRISH sarlavhasi,
 adabiyotlar ro'yxati yo'q, rasmlar). **2026-12-02:** rahbar izohlari va o'qituvchi QABUL QILGAN namuna
-(`latex/materiallar/namuna/Otanazarova_Gidrostatik_bosim.pdf`) bo'yicha yana yangilandi: mundarija yo'q,
+("Gidrostatik bosim" mustaqil ishi, `latex/materiallar/namuna/`) bo'yicha yana yangilandi: mundarija yo'q,
 alohida kirish yo'q, rasmlar = masala SHARTI sxemasi, tartib shart → rasm → yechim, o'nli vergul.
-Uslub (rasmlar ko'rinishi) uchun asosiy namuna — Otanazarova. Namuna bilan farq qilsa, SHU fayl ustun.
+Uslub (rasmlar ko'rinishi) uchun asosiy namuna — "Gidrostatik bosim" (qabul qilingan). Namuna bilan farq qilsa, SHU fayl ustun.
 Bu yerda yozilmagan mazmun qoidalari (til, ilmiy uslub, adabiyotlar haqiqiyligi) — umumiy
 `qoidalar/yoriqnoma.md` (11, 12-bo'limlar) dan olinadi. Muqova, format va tuzilma — FAQAT shu fayldan.
 
@@ -95,7 +95,7 @@ XULOSA                                      ← ~1 bet (ish shu bilan tugaydi)
   (`\[ ... \]` yoki matn ichida). Hisoblashlar matn ichida `$...$`.
 - Jadval nomi jadval **ustida**: `Jadval N. Nomi`.
 - **Masala rasmi = masala SHARTI sxemasi, YECHIMI EMAS** (rahbar talabi, 2026-12-02; 2026-11-25 dagi
-  "hisoblangan grafiklar" qoidasi BEKOR). Namuna: `Otanazarova_Gidrostatik_bosim.pdf`.
+  "hisoblangan grafiklar" qoidasi BEKOR). Namuna: qabul qilingan "Gidrostatik bosim" mustaqil ishi.
   - Masalada tasvirlangan qurilma/vaziyat chiziladi (idish, quvur, Venturi, manometr, Pito naychasi,
     sifon, nasos, mo'ri, bino va h.k.) — shu masalaga xos, boshqa masalaniki bilan bir xil andoza emas;
   - sxemada shartdagi **berilgan kattaliklar** son qiymati bilan (oq ramkali yorliq) va **topilishi kerak
