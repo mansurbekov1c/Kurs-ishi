@@ -17,7 +17,13 @@ dasturini saqlaydi. Ish papkasi — bitta yuqoridagi `kurs_ishi/` (u yerdagi kic
 | `qoidalar/yoriqnoma.md` | **asosiy yo'riqnoma**: muqova, tuzilma, formatlash, formulalar, rasmlar, adabiyotlar |
 | `qoidalar/sifat-tekshiruvi.md` | topshirishdan oldingi tekshiruv |
 | `shablon/logo.png` | universitet logosi (muqova uchun) |
+| `ish-tartibi/` | repodan tashqaridagi qoida fayllarining nusxalari (ism-familiyalarsiz, 2026-12-03) |
+| `GEMINI.md` | Gemini (fayllarga kira olmaydigan AI) uchun o'qish tartibi va ish usuli |
 | `latex/` | **LaTeX ishlari** (alohida bo'lim, natija PDF): `latex/README.md` dan boshlanadi |
+
+**`ish-tartibi/` sinxroni:** `kurs_ishi/AGENTS.md`, `kurs_ishi/CLAUDE.md`, `talaba-anketa.md`, `topshiriq-andoza.md`,
+`materiallar/adabiyotlar-royxati.md` yoki `latex/materiallar/adabiyotlar-royxati.md` o'zgarsa — `ish-tartibi/` dagi
+nusxasini ham yangila (talaba ismlarisiz) va commit qil. Gemini faqat repodagi nusxani ko'radi.
 
 ## Ish usuli
 
