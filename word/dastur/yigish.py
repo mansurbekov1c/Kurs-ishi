@@ -471,22 +471,49 @@ class Quruvchi:
         p.add_run(" ").font.size = Pt(6)
 
     def kod_listing(self, qatorlar):
-        """Dastur kodi: Courier New 11 pt, bittalik interval, chapga tekis, chekinishlar saqlanadi.
-        Tutuq belgilari o'zgartirilmaydi (kod buzilmasin)."""
-        for k, q in enumerate(qatorlar):
-            p = self.doc.add_paragraph()
-            pf = p.paragraph_format
+        """Dastur kodi: ingichka ramkali, och kulrang fonli 1x1 jadval ichida; Courier New 10 pt,
+        qator oralig'i aniq 11.5 pt, chapga tekis, chekinishlar saqlanadi. Ketma-ket bo'sh qatorlar bittaga
+        qisqartiriladi. Tutuq belgilari o'zgartirilmaydi (kod buzilmasin). Jadval betlar orasida bo'linishi mumkin."""
+        toza = []
+        for q in qatorlar:
+            if q.strip() or (toza and toza[-1].strip()):
+                toza.append(q)
+        while toza and not toza[-1].strip():
+            toza.pop()
+        p = self.para(WD_ALIGN_PARAGRAPH.LEFT, False, 1.0)     # jadvaldan oldin kichik bo'shliq
+        p.add_run(" ").font.size = Pt(4)
+        t = self.doc.add_table(rows=1, cols=1)
+        t.alignment = WD_TABLE_ALIGNMENT.CENTER
+        t.autofit = False
+        tpr = t._tbl.tblPr
+        for eski in tpr.findall(qn("w:tblBorders")) + tpr.findall(qn("w:tblCellMar")):
+            tpr.remove(eski)
+        tpr.append(parse_xml(
+            f'<w:tblBorders {nsdecls("w")}>' + "".join(
+                f'<w:{c} w:val="single" w:sz="4" w:space="0" w:color="808080"/>' for c in ("top", "left", "bottom", "right"))
+            + "</w:tblBorders>"))
+        tpr.append(parse_xml(f'<w:tblCellMar {nsdecls("w")}><w:top w:w="85" w:type="dxa"/><w:left w:w="142" w:type="dxa"/>'
+                             '<w:bottom w:w="85" w:type="dxa"/><w:right w:w="113" w:type="dxa"/></w:tblCellMar>'))
+        kat = t.rows[0].cells[0]
+        kat.width = Cm(MATN_ENI)
+        kat._tc.get_or_add_tcPr().append(parse_xml(f'<w:shd {nsdecls("w")} w:val="clear" w:color="auto" w:fill="F2F2F2"/>'))
+        for k, q in enumerate(toza):
+            kp = kat.paragraphs[0] if k == 0 else kat.add_paragraph()
+            pf = kp.paragraph_format
             pf.alignment = WD_ALIGN_PARAGRAPH.LEFT
             pf.first_line_indent = Cm(0)
-            pf.left_indent = Cm(0.5)
-            pf.line_spacing = 1.0
-            pf.space_before = Pt(6 if k == 0 else 0)
-            pf.space_after = Pt(6 if k == len(qatorlar) - 1 else 0)
+            pf.line_spacing_rule = WD_LINE_SPACING.EXACTLY
+            pf.line_spacing = Pt(11.5)
+            pf.space_before = pf.space_after = Pt(0)
             pf.widow_control = True
-            r = p.add_run(q if q else " ")
+            r = kp.add_run(q if q else " ")
             r.font.name = "Courier New"
-            r._r.get_or_add_rPr().get_or_add_rFonts().set(qn("w:hAnsi"), "Courier New")
-            r.font.size = Pt(11)
+            rf = r._r.get_or_add_rPr().get_or_add_rFonts()
+            for a in ("w:hAnsi", "w:cs", "w:eastAsia"):
+                rf.set(qn(a), "Courier New")
+            r.font.size = Pt(10)
+        p = self.para(WD_ALIGN_PARAGRAPH.LEFT, False, 1.0)     # jadvaldan keyin kichik bo'shliq
+        p.add_run(" ").font.size = Pt(4)
 
     def displey_formula(self, lat, n):
         """Chegarasiz 1x3 jadval: [bo'sh | formula (o'rtada) | (n) (o'ng chetda)], eni = matn eni."""

@@ -55,7 +55,7 @@ Nima qiladi:
 | `@jadval:nom` | jadval raqami, masalan `(@jadval:nom-jadval)` |
 | `**qalin**`, `*kursiv*` | shrift |
 | `% izoh` | e'tiborga olinmaydi |
-| ```` ``` ```` … ```` ``` ```` | dastur kodi listingi: Courier New 11 pt, bittalik interval, chekinishlar va tutuq belgilari o'zgarmaydi |
+| ```` ``` ```` … ```` ``` ```` | dastur kodi listingi: ingichka ramkali och kulrang blok, Courier New 10 pt, qator oralig'i 11,5 pt; chekinishlar va tutuq belgilari o'zgarmaydi, ketma-ket bo'sh qatorlar bittaga qisqaradi |
 
 Tutuq belgilari avtomatik bir xil qilinadi: `o'`, `g'` → `o‘`, `g‘`; qolgan `'` → `’`; `"..."` → `“...”`.
 
@@ -64,3 +64,11 @@ Tutuq belgilari avtomatik bir xil qilinadi: `o'`, `g'` → `o‘`, `g‘`; qolga
 LibreOffice formulalarni 12 pt da chizadi, Word esa 14 pt da. Shuning uchun formulali
 betlarda PDF hisobotidagi bo'sh joy Word'dagidan biroz farq qilishi mumkin (sinovda farq bob oxirida
 ~120 pt, rasmlar esa bir xil betlarga tushdi). Yakuniy tekshiruvni foydalanuvchi o'zi Word'da qiladi.
+
+## Word'dagi bet joylashuvini tekshirish (`word_olchov.ps1`)
+
+LibreOffice PDF bet sonini Word'dan kam ko'rsatishi mumkin (sinov 2026-12-11: LibreOffice 28, Word 31 bet).
+Shuning uchun bet to'lishi va bet soni Word'da o'lchanadi: Word ochiq, hujjat yopiq holda
+`powershell -ExecutionPolicy Bypass -File word_olchov.ps1 "<yo'l>\Familiya_Ism.docx"`. Skript faylni faqat o'qish uchun
+ochadi, har bet oxirining o'rnini chiqaradi va saqlamasdan yopadi. To'lmagan bet sababi odatda sig'magan rasm/jadval:
+rasmni matnning keyinroq joyiga ko'chirish yoki o'lchamini o'zgartirish bilan tuzatiladi.
