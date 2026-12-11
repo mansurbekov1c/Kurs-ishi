@@ -5,12 +5,12 @@ Ishlatish:
     python3 yigish.py <talaba_papkasi>            # .docx yig'adi, PDF orqali mundarija raqamlarini
                                                    # topadi va betlar to'lishi haqida hisobot beradi
     python3 yigish.py <talaba_papkasi> --tez       # faqat .docx (mundarija raqamlari eskisicha)
-    Qo'shimcha (sinov bosqichida, 2026-12-11):
-      --matshrift="STIX Two Math"   formulalar shrifti (standart: Cambria Math); shrift kompyuterda
-                                    o'rnatilgan bo'lishi kerak (kurs_ishi/word/shrift/shrift-ornatish.ps1)
-      --displey                     alohida formula chegarasiz jadvalda: o'rtada displey formula (kasr to'liq
-                                    o'lchamda, yig'indi chegaralari ustida/ostida), o'ngda raqam oddiy matn —
-                                    MathType "Convert Equations" raqamni formulaga qo'shib yubormaydi
+
+    Formulalar odatda YANGI uslubda (2026-12-11 dan): STIX Two Math shrifti, alohida formula chegarasiz
+    jadvalda — o'rtada displey formula (kasr to'liq, yig'indi chegaralari ustida/ostida), o'ngda raqam
+    oddiy matn (MathType "Convert Equations" raqamni formulaga qo'shmaydi).
+      --eski                        ESKI uslub: Cambria Math, raqam tab bilan (muammo chiqsa shunga qaytiladi)
+      --matshrift="..."             formulalar shriftini almashtirish
 
 Manba: <talaba_papkasi>/manba/malumot.md (anketa jadvali) va manba/matn/*.md (belgilash README.md da).
 Natija: <talaba_papkasi>/<Familiya_Ism>.docx, tekshiruv PDF va rasmlar: manba/tekshiruv/.
@@ -47,12 +47,14 @@ STANDART = {"Fakultet": "Fizika-matematika",
 
 MATN_ENI = 17.0          # sm: 21 - 2.5 - 1.5
 SHRIFT = "Times New Roman"
-# Formulalar shrifti (OMML). Kompyuterda o'rnatilgan OpenType MATH shrifti bo'lishi kerak.
-# Buyruqda almashtirish: --matshrift="STIX Two Math"
-MATEMATIK_SHRIFT = "Cambria Math"
-# True: alohida formula chegarasiz jadvalda: o'rtada displey formula, o'ngda raqam (MathType'ga toza o'tadi).
-# Buyruqda: --displey
-DISPLEY = False
+# Formulalar uslubi (2026-12-11 dan YANGI uslub odatiy — yoriqnoma.md 8-bo'lim):
+#   shrift STIX Two Math (Times'ga o'xshash, MathType ko'rinishiga yaqin; kompyuterda o'rnatilgan bo'lishi kerak:
+#   kurs_ishi/word/shrift/shrift-ornatish.ps1); alohida formula chegarasiz jadvalda — o'rtada displey formula,
+#   o'ngda raqam oddiy matn (MathType'ga toza o'tadi).
+# ESKI uslubga qaytish (Cambria Math + tab bilan raqam): buyruqqa --eski qo'shiladi.
+YANGI_SHRIFT, ESKI_SHRIFT = "STIX Two Math", "Cambria Math"
+MATEMATIK_SHRIFT = YANGI_SHRIFT   # --matshrift="..." bilan almashtirish mumkin
+DISPLEY = True                    # --eski: False
 ROMAN = {"I": 1, "II": 2, "III": 3, "IV": 4, "V": 5}
 
 
@@ -514,16 +516,33 @@ def yigish(papka, toc_betlar):
     return yol, bloklar, tekshir
 
 
+def shrift_tekshir(nom):
+    """Windows'da formulalar shrifti o'rnatilganini tekshiradi (o'rnatilmagan bo'lsa Word boshqa shrift qo'yadi)."""
+    if os.name != "nt" or nom == ESKI_SHRIFT:
+        return
+    kalit = nom.replace(" ", "").lower()
+    papkalar = [os.path.join(os.environ.get("WINDIR", r"C:\Windows"), "Fonts"),
+                os.path.join(os.environ.get("LOCALAPPDATA", ""), "Microsoft", "Windows", "Fonts")]
+    for pk in papkalar:
+        if os.path.isdir(pk) and any(f.lower().startswith(kalit) for f in os.listdir(pk)):
+            return
+    print(f"DIQQAT: '{nom}' shrifti bu kompyuterda topilmadi — Word formulalarni boshqa shriftda ko'rsatadi.\n"
+          "  O'rnatish: kurs_ishi/word/shrift/shrift-ornatish.ps1   yoki eski uslub: --eski")
+
+
 def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
     papka = os.path.abspath(sys.argv[1])
     tez = "--tez" in sys.argv
     global MATEMATIK_SHRIFT, DISPLEY
-    DISPLEY = "--displey" in sys.argv
+    if "--eski" in sys.argv:
+        MATEMATIK_SHRIFT, DISPLEY = ESKI_SHRIFT, False
     for a in sys.argv[2:]:
         if a.startswith("--matshrift="):
             MATEMATIK_SHRIFT = a.split("=", 1)[1].strip('"')
+    shrift_tekshir(MATEMATIK_SHRIFT)
+    print(f"Formulalar: {MATEMATIK_SHRIFT}, " + ("jadval (yangi uslub)" if DISPLEY else "tab (eski uslub)"))
     toc_yol = os.path.join(papka, "manba", "tekshiruv", "mundarija.json")
     toc = json.load(open(toc_yol, encoding="utf-8")) if os.path.exists(toc_yol) else {}
     yol, bloklar, tekshir = yigish(papka, toc)

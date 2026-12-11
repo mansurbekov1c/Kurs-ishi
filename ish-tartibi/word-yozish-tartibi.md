@@ -91,7 +91,8 @@ buzilgan fayl "tayyor" hisoblanmaydi.
 ## 5. Eslatmalar
 
 - LibreOffice formulalarni 12 pt da chizadi, Word esa 14 pt da; bet to'lishi Word'da biroz farq qilishi mumkin.
-  Yakuniy tekshiruv va PDF'ni foydalanuvchi o'zi Word'da qiladi. Formulalarni MathType'ga ham u o'zi o'tkazadi.
+  Yakuniy tekshiruv va PDF'ni foydalanuvchi o'zi Word'da qiladi. Formulalarni MathType'ga ham u o'zi o'tkazadi
+  (kerak bo'lsa). Formulalar uslubi — `Kurs-ishi/word/yoriqnoma.md` 8-bo'lim (2026-12-11 dan STIX + jadval; `--eski` — eski uslub).
 - Talabaning ismi, matni va fayllari hech qachon GitHub repo (`Kurs-ishi/`) ga tushmasligi kerak.
 - Tuzatish vazifasida (`tuzatish.md`): avval `manba/malumot.md` va `manba/matn/` ni o'qi, faqat so'ralgan joyni
   o'zgartir, qayta yig', o'zgarishni `malumot.md` dagi tarixga sana bilan yoz.

@@ -99,7 +99,8 @@ Javob: ...
 
 ## 8. Formulalar
 
-- Hamma formulalar Word'ning haqiqiy formulasi (OMML), Cambria Math shriftida,
+- Hamma formulalar Word'ning haqiqiy formulasi (OMML), **STIX Two Math** shriftida (2026-12-11 dan; Times'ga o'xshash,
+  MathType ko'rinishiga yaqin; avval Cambria Math edi),
   **Professional** ko'rinishda — daftarga qo'lda qanday yozilsa, shunday ko'rinadi:
   - daraja yuqorida o'ngda: x², v₀² (haqiqiy yuqori indeks)
   - indeks pastda o'ngda: p₅, qⱼ (haqiqiy pastki indeks)
@@ -109,7 +110,13 @@ Javob: ...
 - Formulani oddiy matn qilib terish (`n = 3N - k`, `x^2`, `a/b`, Unicode `p₅`) taqiqlanadi.
 - Alohida qatordagi formula **betning o'rtasida**, raqami **o'ng chetda**: (1), (2), (3) ...
   — butun ish bo'yicha oddiy ketma-ket raqamlanadi.
-- Raqam probel bilan emas, tabulyatsiya bilan suriladi (markaziy va o'ng tab).
+- Alohida formula chegarasiz (ko'rinmas) 1×3 jadvalga qo'yiladi: o'rtadagi katakda formula — o'z qatorida turgani
+  uchun Word uni to'liq (displey) ko'rinishda chizadi: kasr to'liq o'lchamda, yig'indi/integral chegaralari ustida va
+  ostida; o'ng katakda raqam `(n)` — oddiy matn. Raqam formulaning ichiga yozilmaydi: MathType'ga o'tkazilganda
+  ("Convert Equations") faqat formula o'giriladi, raqam o'z joyida qoladi.
+- **Eski uslub** (2026-12-11 gacha): Cambria Math, raqam tabulyatsiya bilan (markaziy va o'ng tab), Word formulani
+  matn ichidagi kichik ko'rinishda chizadi. Yangi uslub bilan muammo chiqsa (domla qabul qilmasa) — darhol eski uslubga
+  qaytiladi: `yigish.py ... --eski` (dastur/README.md). Qaytilsa, shu bo'lim va `yigish.py` standarti ham qaytariladi.
 - Matn ichidagi belgilar ham formula sifatida yoziladi (masalan, "bu yerda m — massa").
 - Bir xil formula ikki marta raqamlanmaydi; matnda formulaga havola: "(3) formuladan".
 

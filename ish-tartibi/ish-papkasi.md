@@ -156,8 +156,12 @@ codex exec -m gpt-6.1-sol -c model_reasoning_effort=high --sandbox workspace-wri
    (`[MPM]AutoInstall=1`). Kompilyatsiya: `xelatex` (fontspec + Times New Roman, oʻ/gʻ va kirill sinovdan o'tgan), 2 marta.
    Matematik shrift fayl nomi bilan: `\setmathfont{latinmodern-math.otf}` — nomi bilan ("Latin Modern Math") topilmaydi.
    latexmk ishlamaydi (Perl yo'q). `.tex` faylni Bash heredoc bilan yozma — `\\` buzilib `\` bo'lib qoldi; Write tool ishlat.
+   Formulalar (2026-12-11 dan): yangi uslub odatiy — STIX Two Math + chegarasiz jadval (raqam formuladan tashqarida).
+   Shrift har bir kompyuterga bir marta o'rnatiladi: `word/shrift/shrift-ornatish.ps1` (haqiqiy terminalda; Claude ilovasi
+   ichidan yozilgan %LOCALAPPDATA%/HKCU o'zgarishlari virtual bo'lib qoladi). Foydalanuvchi "muammo chiqdi, eski uslub"
+   desa — darhol `--eski` bilan qayta yig'iladi, keyin `yigish.py` standarti va yoriqnoma 8-bo'lim qaytariladi.
 2. Hisobotdagi muammolar bo'lsa, `tuzatish.md` yoz va yangi buyruq ber. Bet to'lishi va formulalarni foydalanuvchi
-   Word'da tekshiradi (MathType'ga o'zi o'tkazadi).
+   Word'da tekshiradi (MathType kerak bo'lsa o'zi boshqa kompyuterda o'tkazadi; 2026-12 da MathType sinov muddati tugagan).
 3. Matnni o'zing qayta yozma; adabiyotlarni va raqamli natijalarni tanlab tekshirib, topilgan xatolarni foydalanuvchiga ayt.
 
 ## Tuzatish (talaba o'zgartirish so'rasa)

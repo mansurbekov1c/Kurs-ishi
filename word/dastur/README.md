@@ -7,16 +7,23 @@ python3 Kurs-ishi/word/dastur/yigish.py word/<fan>/talabalar/N.Familiya_Ism     
 python3 Kurs-ishi/word/dastur/yigish.py word/<fan>/talabalar/N.Familiya_Ism --tez    # faqat docx
 ```
 
-Qo'shimcha kalitlar (sinov bosqichida, 2026-12-11 — MathType obunasi tugagani uchun):
+### Formulalar uslubi (2026-12-11 dan yangi uslub odatiy)
 
-| Kalit | Nima qiladi |
-|---|---|
-| `--matshrift="STIX Two Math"` | formulalar Cambria Math o'rniga Times'ga o'xshash STIX Two Math shriftida (MathType ko'rinishiga yaqin). Shrift kompyuterda o'rnatilgan bo'lishi kerak: `kurs_ishi/word/shrift/shrift-ornatish.ps1` (shrift OFL litsenziyali, MiKTeX `stix2-otf` paketidan) |
-| `--displey` | alohida qatordagi formula chegarasiz 1×3 jadvalga qo'yiladi: o'rtadagi katakda formula o'z qatorida turgani uchun Word uni **displey** ko'rinishda chizadi (kasr to'liq o'lchamda, yig'indi chegaralari ustida/ostida), o'ng katakda raqam `(n)` — **oddiy matn**. Odatiy usulda (tab bilan) Word formulani matn ichidagi kichik ko'rinishda chizadi |
+| | Yangi uslub (odatiy) | Eski uslub: `--eski` |
+|---|---|---|
+| Shrift | STIX Two Math (Times'ga o'xshash) | Cambria Math |
+| Alohida formula | chegarasiz 1×3 jadval: o'rtada displey formula, o'ngda `(n)` oddiy matn | markaziy va o'ng tab, formula matn ichidagi kichik ko'rinishda |
+| Kasr, yig'indi chegaralari | to'liq o'lchamda, chegaralar ustida/ostida | kichraygan, chegaralar yonida |
+
+- **Muammo chiqsa** (domla qabul qilmasa) — darhol eski uslub: buyruqqa `--eski` qo'shiladi; doimiy qaytish uchun
+  `yigish.py` dagi `MATEMATIK_SHRIFT = ESKI_SHRIFT`, `DISPLEY = False` va `yoriqnoma.md` 8-bo'lim qaytariladi.
+- STIX Two Math kompyuterda o'rnatilgan bo'lishi kerak: `kurs_ishi/word/shrift/shrift-ornatish.ps1` (shrift OFL
+  litsenziyali, MiKTeX `stix2-otf` paketidan). O'rnatilmagan bo'lsa `yigish.py` ogohlantiradi.
+- `--matshrift="..."` — formulalar shriftini istalganiga almashtirish.
 
 Nega jadval: raqam formulaning ichida bo'lsa (Word'ning `formula#(n)` usuli), MathType "Convert Equations" uni
-formulaga qo'shib o'girishi mumkin. Jadvalda raqam formuladan tashqarida — MathType faqat formulani o'giradi,
-`mathtype_olcham.py` ham jadval ichidagi formulalarni kattalashtiradi.
+formulaga qo'shib o'girishi mumkin. Jadvalda raqam formuladan tashqarida — MathType faqat formulani o'giradi
+(shrift muhim emas: MathType o'z uslubini qo'yadi), `mathtype_olcham.py` ham jadval ichidagi formulalarni kattalashtiradi.
 
 
 Kerak: python-docx, lxml, pdfplumber, pandoc (formulalar uchun), LibreOffice (`soffice`, PDF tekshiruvi uchun).
@@ -24,7 +31,7 @@ Kerak: python-docx, lxml, pdfplumber, pandoc (formulalar uchun), LibreOffice (`s
 Nima qiladi:
 - `manba/malumot.md` dagi anketa jadvalidan muqovani to'ldiradi (yozilmagan maydonlar — standart qiymatlar);
 - `manba/matn/*.md` fayllarini nom tartibida o'qiydi;
-- formulalarni pandoc orqali Word formulasiga (OMML, Cambria Math, 14 pt) aylantiradi, keshni
+- formulalarni pandoc orqali Word formulasiga (OMML, STIX Two Math yoki `--eski` da Cambria Math, 14 pt) aylantiradi, keshni
   `manba/tekshiruv/formulalar_kesh.json` da saqlaydi;
 - LibreOffice bilan PDF qilib, mundarija sahifa raqamlarini va muqova pastki bo'shlig'ini avtomatik
   moslaydi (`manba/tekshiruv/mundarija.json`), har bir bet oxiridagi bo'sh joyni chiqaradi
@@ -50,6 +57,6 @@ Tutuq belgilari avtomatik bir xil qilinadi: `o'`, `g'` → `o‘`, `g‘`; qolga
 
 ## Eslatma: LibreOffice va Word farqi
 
-LibreOffice formulalarni 12 pt da chizadi, Word esa 14 pt (Cambria Math) da. Shuning uchun formulali
+LibreOffice formulalarni 12 pt da chizadi, Word esa 14 pt da. Shuning uchun formulali
 betlarda PDF hisobotidagi bo'sh joy Word'dagidan biroz farq qilishi mumkin (sinovda farq bob oxirida
 ~120 pt, rasmlar esa bir xil betlarga tushdi). Yakuniy tekshiruvni foydalanuvchi o'zi Word'da qiladi.
