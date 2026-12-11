@@ -7,6 +7,15 @@ python3 Kurs-ishi/word/dastur/yigish.py word/<fan>/talabalar/N.Familiya_Ism     
 python3 Kurs-ishi/word/dastur/yigish.py word/<fan>/talabalar/N.Familiya_Ism --tez    # faqat docx
 ```
 
+Qo'shimcha kalitlar (sinov bosqichida, 2026-12-11 — MathType obunasi tugagani uchun):
+
+| Kalit | Nima qiladi |
+|---|---|
+| `--matshrift="STIX Two Math"` | formulalar Cambria Math o'rniga Times'ga o'xshash STIX Two Math shriftida (MathType ko'rinishiga yaqin). Shrift kompyuterda o'rnatilgan bo'lishi kerak: `kurs_ishi/word/shrift/shrift-ornatish.ps1` (shrift OFL litsenziyali, MiKTeX `stix2-otf` paketidan) |
+| `--displey` | alohida qatordagi formula Word'ning o'z raqamlangan formulasi (`formula#(n)`, `m:eqArr`) bo'lib yoziladi: kasr to'liq o'lchamda, yig'indi chegaralari ustida/ostida, raqam o'ng chetda. Odatiy usulda (tab bilan) Word formulani matn ichidagi kichik ko'rinishda chizadi |
+
+LibreOffice `--displey` raqamini Word kabi chizmasligi mumkin — betlar to'lishini Word'da tekshir.
+
 Kerak: python-docx, lxml, pdfplumber, pandoc (formulalar uchun), LibreOffice (`soffice`, PDF tekshiruvi uchun).
 
 Nima qiladi:

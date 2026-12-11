@@ -9,11 +9,10 @@ Standart qiymatlar (talaba boshqacha bermasa shular ishlatiladi):
 | Maydon | Standart qiymat |
 |---|---|
 | Fakultet | Fizika-matematika |
-| Kafedra | Fizika |
 | Yo'nalish | Mexanika va matematik modellashtirish |
 | Yil | joriy yil |
 
-Fakultet, kafedra, yo'nalish, guruh va yil muqovada yoziladi (4-bo'lim).
+Fakultet, yo'nalish, guruh va yil muqovada yoziladi (4-bo'lim). **Kafedra muqovada yozilmaydi** (2026-12-11).
 
 Kurs ishi Urganch davlat universiteti talabasi nomidan, o'zbek tilida (lotin yozuvi), ilmiy
 uslubda yoziladi. Matn foydalanuvchi bergan adabiyotlarga (fan papkasidagi `adabiyotlar/`, masalan `word/analitik-mexanika/adabiyotlar/`) **va internetdan
@@ -49,7 +48,8 @@ topilgan manbalarga** birgalikda tayanadi (11-bo'lim).
 
 1. Sarlavha — bosh harflarda, 14 pt, qalin:
    `O'ZBEKISTON RESPUBLIKASI OLIY TA'LIM, FAN VA INNOVATSIYALAR VAZIRLIGI`
-   `ABU RAYHON BERUNIY NOMIDAGI URGANCH DAVLAT UNIVERSITETI [FAKULTET] FAKULTETI [KAFEDRA] KAFEDRASI`
+   `ABU RAYHON BERUNIY NOMIDAGI URGANCH DAVLAT UNIVERSITETI [FAKULTET] FAKULTETI`
+   (kafedra nomi yozilmaydi — 2026-12-11 dan)
 2. Universitet logosi (`shablon/logo.png`)
 3. `[Guruh]-guruh [yo'nalish] guruhi talabasi [Familiya Ism]ning "[Mavzu]" mavzusida yozgan`
 4. `KURS ISHI` — katta shrift (72 pt), qalin

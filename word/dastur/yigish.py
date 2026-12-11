@@ -5,6 +5,11 @@ Ishlatish:
     python3 yigish.py <talaba_papkasi>            # .docx yig'adi, PDF orqali mundarija raqamlarini
                                                    # topadi va betlar to'lishi haqida hisobot beradi
     python3 yigish.py <talaba_papkasi> --tez       # faqat .docx (mundarija raqamlari eskisicha)
+    Qo'shimcha (sinov bosqichida, 2026-12-11):
+      --matshrift="STIX Two Math"   formulalar shrifti (standart: Cambria Math); shrift kompyuterda
+                                    o'rnatilgan bo'lishi kerak (kurs_ishi/word/shrift/shrift-ornatish.ps1)
+      --displey                     alohida formulalar Word'ning raqamlangan displey formulasi bo'lib
+                                    yoziladi: kasr to'liq o'lchamda, yig'indi chegaralari ustida/ostida
 
 Manba: <talaba_papkasi>/manba/malumot.md (anketa jadvali) va manba/matn/*.md (belgilash README.md da).
 Natija: <talaba_papkasi>/<Familiya_Ism>.docx, tekshiruv PDF va rasmlar: manba/tekshiruv/.
@@ -33,11 +38,18 @@ REJA_BET_RAQAMI = False  # yoriqnoma.md 5-bo'lim: hozircha REJA, bet raqamlarisi
 M_NS = "http://schemas.openxmlformats.org/officeDocument/2006/math"
 W_NS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
 
-STANDART = {"Fakultet": "Fizika-matematika", "Kafedra": "Fizika",
+STANDART = {"Fakultet": "Fizika-matematika",
             "Yo'nalish": "Mexanika va matematik modellashtirish"}
+# Muqovada kafedra yozilmaydi (yoriqnoma.md 4-bo'lim, 2026-12-11).
 
 MATN_ENI = 17.0          # sm: 21 - 2.5 - 1.5
 SHRIFT = "Times New Roman"
+# Formulalar shrifti (OMML). Kompyuterda o'rnatilgan OpenType MATH shrifti bo'lishi kerak.
+# Buyruqda almashtirish: --matshrift="STIX Two Math"
+MATEMATIK_SHRIFT = "Cambria Math"
+# True: alohida formulalar Word'ning raqamlangan displey formulasi (formula#(n)) bo'lib yoziladi.
+# Buyruqda: --displey
+DISPLEY = False
 ROMAN = {"I": 1, "II": 2, "III": 3, "IV": 4, "V": 5}
 
 
@@ -108,7 +120,7 @@ class Formulalar:
             rpr = etree.SubElement(r, qn("w:rPr"))
             f = etree.SubElement(rpr, qn("w:rFonts"))
             for a in ("w:ascii", "w:hAnsi", "w:cs"):
-                f.set(qn(a), "Cambria Math")
+                f.set(qn(a), MATEMATIK_SHRIFT)
             etree.SubElement(rpr, qn("w:sz")).set(qn("w:val"), str(olcham))
             etree.SubElement(rpr, qn("w:szCs")).set(qn("w:val"), str(olcham))
             r.remove(rpr)
@@ -119,6 +131,32 @@ class Formulalar:
                 ll = etree.SubElement(npr, f"{{{M_NS}}}limLoc")
                 ll.set(f"{{{M_NS}}}val", "undOvr")
         return el
+
+    def displey(self, lat, n, olcham=28):
+        """Alohida qatordagi formula: <m:oMathPara> ichida eqArr + '#(n)' (Word 2016+ raqamlash)."""
+        el = self.element(lat, olcham)
+        para = etree.Element(f"{{{M_NS}}}oMathPara")
+        om = etree.SubElement(para, f"{{{M_NS}}}oMath")
+        arr = etree.SubElement(om, f"{{{M_NS}}}eqArr")
+        # maxDist=1 — Word raqamni o'ng chetga shu sozlama bilan suradi (Word'ning o'zi yasagan XML'dan)
+        etree.SubElement(etree.SubElement(arr, f"{{{M_NS}}}eqArrPr"), f"{{{M_NS}}}maxDist").set(f"{{{M_NS}}}val", "1")
+        e = etree.SubElement(arr, f"{{{M_NS}}}e")
+        for bola in list(el):
+            e.append(bola)
+
+        def mr(ota, matn):
+            r = etree.SubElement(ota, f"{{{M_NS}}}r")
+            rpr = etree.SubElement(r, qn("w:rPr"))
+            f = etree.SubElement(rpr, qn("w:rFonts"))
+            for a in ("w:ascii", "w:hAnsi", "w:cs"):
+                f.set(qn(a), MATEMATIK_SHRIFT)
+            etree.SubElement(rpr, qn("w:sz")).set(qn("w:val"), str(olcham))
+            etree.SubElement(r, f"{{{M_NS}}}t").text = matn
+
+        mr(e, "#")                                   # Word'ning raqam ajratgichi
+        qavs = etree.SubElement(e, f"{{{M_NS}}}d")   # (n) — qavsli element
+        mr(etree.SubElement(qavs, f"{{{M_NS}}}e"), str(n))
+        return para
 
 
 # ----------------------------------------------------------------------------- matnni o'qish
@@ -210,9 +248,11 @@ class Quruvchi:
         fp.paragraph_format.line_spacing = 1.0
         self._maydon(fp, "PAGE")
         # formulalar shrifti
-        mp = parse_xml(f'<m:mathPr xmlns:m="{M_NS}"><m:mathFont m:val="Cambria Math"/><m:brkBin m:val="before"/>'
+        mp = parse_xml(f'<m:mathPr xmlns:m="{M_NS}"><m:mathFont m:val="{MATEMATIK_SHRIFT}"/><m:brkBin m:val="before"/>'
                        '<m:smallFrac m:val="0"/><m:dispDef/><m:lMargin m:val="0"/><m:rMargin m:val="0"/>'
                        '<m:defJc m:val="centerGroup"/><m:intLim m:val="subSup"/><m:naryLim m:val="undOvr"/></m:mathPr>')
+        for eski in self.doc.settings.element.findall(f"{{{M_NS}}}mathPr"):
+            self.doc.settings.element.remove(eski)   # andozadagi Cambria Math sozlamasi qolmasin
         self.doc.settings.element.append(mp)
         # Word 2013+ rejimi ("Compatibility Mode" bo'lmasin)
         st_el = self.doc.settings.element
@@ -298,8 +338,8 @@ class Quruvchi:
         p = self.para(WD_ALIGN_PARAGRAPH.CENTER, False, 1.15)
         self.run(p, "O'ZBEKISTON RESPUBLIKASI OLIY TA'LIM, FAN VA INNOVATSIYALAR VAZIRLIGI", bold=True)
         p = self.para(WD_ALIGN_PARAGRAPH.CENTER, False, 1.15, oldin=6)
-        self.run(p, f"ABU RAYHON BERUNIY NOMIDAGI URGANCH DAVLAT UNIVERSITETI {i['Fakultet']} FAKULTETI "
-                    f"{i['Kafedra']} KAFEDRASI".upper(), bold=True)
+        self.run(p, f"ABU RAYHON BERUNIY NOMIDAGI URGANCH DAVLAT UNIVERSITETI {i['Fakultet']} FAKULTETI".upper(),
+                 bold=True)
         p = self.para(WD_ALIGN_PARAGRAPH.CENTER, False, 1.0, oldin=24, keyin=24)
         p.add_run().add_picture(LOGO, width=Cm(4.2))
         p = self.para(WD_ALIGN_PARAGRAPH.CENTER, False, 1.5)
@@ -356,6 +396,13 @@ class Quruvchi:
                 self.qator(self.para(indent=False), b[1])
             elif t == "formula":
                 n += 1
+                if DISPLEY:
+                    # Word'ning o'z raqamlangan formulasi (formula#(n)): displey ko'rinish — kasr to'liq
+                    # o'lchamda, yig'indi chegaralari ustida/ostida (MathType kabi), raqam o'ng chetda.
+                    p = self.para(WD_ALIGN_PARAGRAPH.LEFT, False)
+                    p.paragraph_format.keep_together = True
+                    p._p.append(self.f.displey(b[1], n))
+                    continue
                 p = self.para(WD_ALIGN_PARAGRAPH.LEFT, False)
                 ts = p.paragraph_format.tab_stops
                 ts.add_tab_stop(Cm(MATN_ENI / 2), WD_TAB_ALIGNMENT.CENTER)
@@ -455,6 +502,11 @@ def main():
         sys.exit(__doc__)
     papka = os.path.abspath(sys.argv[1])
     tez = "--tez" in sys.argv
+    global MATEMATIK_SHRIFT, DISPLEY
+    DISPLEY = "--displey" in sys.argv
+    for a in sys.argv[2:]:
+        if a.startswith("--matshrift="):
+            MATEMATIK_SHRIFT = a.split("=", 1)[1].strip('"')
     toc_yol = os.path.join(papka, "manba", "tekshiruv", "mundarija.json")
     toc = json.load(open(toc_yol, encoding="utf-8")) if os.path.exists(toc_yol) else {}
     yol, bloklar, tekshir = yigish(papka, toc)

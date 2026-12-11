@@ -22,7 +22,6 @@ Natija: `word/[fan]/talabalar/[N.Familiya_Ism]/[Familiya_Ism].docx` (25–28 bet
 | Rahbar | [..] |
 | Yo'nalish | [..] |
 | Fakultet | [..] |
-| Kafedra | [..] |
 | Yil | [..] |
 
 (Xuddi shu jadvalni `manba/malumot.md` ga ham yoz.)

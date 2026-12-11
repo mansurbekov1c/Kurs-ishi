@@ -13,7 +13,7 @@ Rahbar (Familiya Ism):
 Faqat standartdan farq qilsa (yoriqnoma.md, 0-bo'lim):
 Yo'nalish: 
 Fakultet: 
-Kafedra: 
+Kafedra (faqat LaTeX ishi muqovasi uchun; Word kurs ishida yozilmaydi): 
 
 Ixtiyoriy (bo'lmasa, Claude taklif qiladi):
 2.1, 2.2, 2.3-bo'lim nomlari: 
