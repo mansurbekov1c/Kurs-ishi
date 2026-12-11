@@ -47,11 +47,15 @@ Nima qiladi:
 | `\| matn` | chekinishsiz xatboshi (adabiyotlar ro'yxati uchun) |
 | `$...$` | matn ichidagi formula (LaTeX) |
 | `$$ ... $$ {#nom}` | alohida qatordagi formula: markazda, raqami o'ng chetda; `{#nom}` ixtiyoriy |
+| `$$ ... $$ {-}` | raqamsiz alohida formula (masala yechimidagi oraliq hisoblar uchun) |
 | `@eq:nom` | formula raqamiga havola, masalan `(@eq:nom) formuladan` |
 | `!rasm nom \| fayl.png \| eni_sm \| Rasm nomi` | rasm (`manba/chizmalar/` dan) va ostida `N.M-rasm. Nomi` |
 | `@rasm:nom` | rasm raqami, masalan `(@rasm:nom-rasm)` |
+| `!jadval nom \| Jadval nomi` va keyingi `\|\| a \| b \| c \|` qatorlar | jadval: ustida `N.M-jadval. Nomi` (12 pt), birinchi qator — sarlavha; kataklarda `$...$` mumkin (`\|` belgisi ishlatilmaydi) |
+| `@jadval:nom` | jadval raqami, masalan `(@jadval:nom-jadval)` |
 | `**qalin**`, `*kursiv*` | shrift |
 | `% izoh` | e'tiborga olinmaydi |
+| ```` ``` ```` … ```` ``` ```` | dastur kodi listingi: Courier New 11 pt, bittalik interval, chekinishlar va tutuq belgilari o'zgarmaydi |
 
 Tutuq belgilari avtomatik bir xil qilinadi: `o'`, `g'` → `o‘`, `g‘`; qolgan `'` → `’`; `"..."` → `“...”`.
 

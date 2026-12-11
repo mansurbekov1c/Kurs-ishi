@@ -147,7 +147,7 @@ class Formulalar:
 
 
 # ----------------------------------------------------------------------------- matnni o'qish
-INLINE = re.compile(r"(\$[^$]+\$|\*\*[^*]+\*\*|\*[^*]+\*|@(?:eq|rasm):[A-Za-z0-9_]+)")
+INLINE = re.compile(r"(\$[^$]+\$|\*\*[^*]+\*\*|\*[^*]+\*|@(?:eq|rasm|jadval):[A-Za-z0-9_]+)")
 
 
 def bloklar_oqi(papka):
@@ -157,8 +157,19 @@ def bloklar_oqi(papka):
     for fayl in sorted(os.listdir(matn)):
         if not fayl.endswith(".md"):
             continue
+        kod = None   # ``` ... ``` ichidagi qatorlar (dastur kodi listingi)
         for qator in open(os.path.join(matn, fayl), encoding="utf-8"):
             q = qator.rstrip("\n").strip()
+            if q.startswith("```"):
+                if kod is None:
+                    kod = []
+                else:
+                    bloklar.append(("kod", kod))
+                    kod = None
+                continue
+            if kod is not None:
+                kod.append(qator.rstrip("\n").rstrip().replace("\t", "    "))
+                continue
             if not q or q.startswith("%"):
                 continue
             if q.startswith("# "):
@@ -166,13 +177,20 @@ def bloklar_oqi(papka):
             elif q.startswith("## "):
                 bloklar.append(("bolim", q[3:].strip()))
             elif q.startswith("$$"):
-                m = re.match(r"\$\$(.+?)\$\$\s*(?:\{#([\w\-]+)\})?\s*$", q)
+                m = re.match(r"\$\$(.+?)\$\$\s*(?:\{(?:#([\w\-]+)|(-))\})?\s*$", q)
                 if not m:
                     sys.exit(f"Formula qatori noto'g'ri: {q}")
-                bloklar.append(("formula", m.group(1).strip(), m.group(2)))
+                bloklar.append(("formula", m.group(1).strip(), m.group(2) or m.group(3)))
             elif q.startswith("!rasm"):
                 qism = [s.strip() for s in q[5:].split("|")]
                 bloklar.append(("rasm", qism[0], qism[1], float(qism[2]), qism[3]))
+            elif q.startswith("!jadval"):
+                qism = [s.strip() for s in q[7:].split("|", 1)]
+                bloklar.append(("jadval", qism[0], qism[1], []))
+            elif q.startswith("||"):
+                if not bloklar or bloklar[-1][0] != "jadval":
+                    sys.exit(f"Jadval qatori '!jadval' dan keyin bo'lishi kerak: {q}")
+                bloklar[-1][3].append([c.strip() for c in q[2:].strip().strip("|").split("|")])
             elif q.startswith("|"):
                 bloklar.append(("xatboshisiz", q[1:].strip()))
             else:
@@ -181,14 +199,19 @@ def bloklar_oqi(papka):
 
 
 def raqamla(bloklar):
-    """Formula va rasm raqamlari (havolalar uchun)."""
+    """Formula, rasm va jadval raqamlari (havolalar uchun)."""
     eq, rasm = {}, {}
-    n, bob, rn = 0, 0, 0
+    n, bob, rn, jn = 0, 0, 0, 0
     for b in bloklar:
         if b[0] == "bob":
             bob = ROMAN.get(b[1].split(".")[0].strip(), bob + 1)
-            rn = 0
+            rn = jn = 0
+        elif b[0] == "jadval":
+            jn += 1
+            rasm["jadval:" + b[1]] = f"{bob}.{jn}"
         elif b[0] == "formula":
+            if b[2] == "-":          # {-} — raqamsiz formula
+                continue
             n += 1
             if b[2]:
                 if b[2] in eq:
@@ -309,6 +332,8 @@ class Quruvchi:
                 self.run(p, self.eq[bo[4:]], size=size)
             elif bo.startswith("@rasm:"):
                 self.run(p, self.rasm[bo[6:]], size=size)
+            elif bo.startswith("@jadval:"):
+                self.run(p, self.rasm[bo[1:]], size=size)
             else:
                 self.run(p, bo, size=size)
 
@@ -379,12 +404,18 @@ class Quruvchi:
                 self.run(p, b[1], bold=True)
             elif t == "matn":
                 self.qator(self.para(), b[1])
+            elif t == "kod":
+                self.kod_listing(b[1])
+            elif t == "jadval":
+                self.jadval(b)
             elif t == "xatboshisiz":
                 self.qator(self.para(indent=False), b[1])
             elif t == "formula":
-                n += 1
+                raqamsiz = b[2] == "-"
+                if not raqamsiz:
+                    n += 1
                 if DISPLEY:
-                    self.displey_formula(b[1], n)
+                    self.displey_formula(b[1], None if raqamsiz else n)
                     continue
                 p = self.para(WD_ALIGN_PARAGRAPH.LEFT, False)
                 ts = p.paragraph_format.tab_stops
@@ -393,7 +424,8 @@ class Quruvchi:
                 p.paragraph_format.keep_together = True
                 p.add_run("\t")
                 p._p.append(self.f.element(b[1]))
-                p.add_run(f"\t({n})")
+                if not raqamsiz:
+                    p.add_run(f"\t({n})")
             elif t == "rasm":
                 p = self.para(WD_ALIGN_PARAGRAPH.CENTER, False, 1.0, oldin=6, keyin=4)
                 p.paragraph_format.keep_with_next = True
@@ -401,6 +433,60 @@ class Quruvchi:
                 p = self.para(WD_ALIGN_PARAGRAPH.CENTER, False, 1.0, keyin=8)
                 self.run(p, f"{self.rasm[b[1]]}-rasm.", bold=True, size=12)
                 self.qator(p, " " + b[4], size=12)
+
+    def jadval(self, b):
+        """Jadval: ustida markazda '2.1-jadval. Nomi' (12 pt), ichida 12 pt, bittalik interval, chiziqli to'r.
+        Birinchi qator — sarlavha (qalin, har betda takrorlanadi)."""
+        _, nom, sarlavha, qatorlar = b
+        p = self.para(WD_ALIGN_PARAGRAPH.CENTER, False, 1.0, oldin=6, keyin=4)
+        p.paragraph_format.keep_with_next = True
+        self.run(p, f"{self.rasm['jadval:' + nom]}-jadval.", bold=True, size=12)
+        self.qator(p, " " + sarlavha, size=12)
+        ustun = max(len(q) for q in qatorlar)
+        t = self.doc.add_table(rows=len(qatorlar), cols=ustun)
+        t.style = self.doc.styles["Table Grid"]
+        t.alignment = WD_TABLE_ALIGNMENT.CENTER
+        for i, q in enumerate(qatorlar):
+            tr = t.rows[i]._tr.get_or_add_trPr()
+            tr.append(OxmlElement("w:cantSplit"))
+            if i == 0:
+                tr.append(OxmlElement("w:tblHeader"))
+            for j in range(ustun):
+                kat = t.cell(i, j)
+                kat.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
+                kp = kat.paragraphs[0]
+                kp.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                pf = kp.paragraph_format
+                pf.first_line_indent = Cm(0)
+                pf.line_spacing = 1.0
+                pf.space_before = pf.space_after = Pt(1)
+                if i < len(qatorlar) - 1:
+                    pf.keep_with_next = True
+                matn = q[j] if j < len(q) else ""
+                if i == 0:
+                    self.qator_qalin(kp, matn, 12)
+                else:
+                    self.qator(kp, matn, size=12)
+        p = self.para(WD_ALIGN_PARAGRAPH.LEFT, False, 1.0)   # jadvaldan keyin kichik bo'shliq
+        p.add_run(" ").font.size = Pt(6)
+
+    def kod_listing(self, qatorlar):
+        """Dastur kodi: Courier New 11 pt, bittalik interval, chapga tekis, chekinishlar saqlanadi.
+        Tutuq belgilari o'zgartirilmaydi (kod buzilmasin)."""
+        for k, q in enumerate(qatorlar):
+            p = self.doc.add_paragraph()
+            pf = p.paragraph_format
+            pf.alignment = WD_ALIGN_PARAGRAPH.LEFT
+            pf.first_line_indent = Cm(0)
+            pf.left_indent = Cm(0.5)
+            pf.line_spacing = 1.0
+            pf.space_before = Pt(6 if k == 0 else 0)
+            pf.space_after = Pt(6 if k == len(qatorlar) - 1 else 0)
+            pf.widow_control = True
+            r = p.add_run(q if q else " ")
+            r.font.name = "Courier New"
+            r._r.get_or_add_rPr().get_or_add_rFonts().set(qn("w:hAnsi"), "Courier New")
+            r.font.size = Pt(11)
 
     def displey_formula(self, lat, n):
         """Chegarasiz 1x3 jadval: [bo'sh | formula (o'rtada) | (n) (o'ng chetda)], eni = matn eni."""
@@ -436,7 +522,8 @@ class Quruvchi:
         kat._p.append(self.f.displey(lat))
         kat = qator.cells[2].paragraphs[0]
         kat.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-        kat.add_run(f"({n})")
+        if n is not None:
+            kat.add_run(f"({n})")
 
     def saqla(self, yol):
         self.doc.save(yol)
@@ -500,6 +587,9 @@ def yigish(papka, toc_betlar):
     for b in bloklar:
         if b[0] in ("matn", "xatboshisiz", "rasm"):
             lat += [m[1:-1] for m in re.findall(r"\$[^$]+\$", b[-1])]
+        elif b[0] == "jadval":
+            for matn in [b[2]] + [k for q in b[3] for k in q]:
+                lat += [m[1:-1] for m in re.findall(r"\$[^$]+\$", matn)]
     f.tayyorla(lat)
     q = Quruvchi(papka, info, f, toc_betlar)
     cp = q.doc.core_properties
