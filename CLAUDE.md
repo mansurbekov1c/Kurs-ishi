@@ -20,17 +20,30 @@ kompyuter yo'llari `C:\Users\<ism>` emas, `%LOCALAPPDATA%` / `$env:APPDATA` ko'r
 | `qoidalar/yoriqnoma.md` | **asosiy yo'riqnoma**: muqova, tuzilma, formatlash, formulalar, rasmlar, adabiyotlar |
 | `qoidalar/sifat-tekshiruvi.md` | topshirishdan oldingi tekshiruv |
 | `shablon/logo.png` | universitet logosi (muqova uchun) |
-| `ish-tartibi/` | repodan tashqaridagi qoida fayllarining nusxalari (ism-familiyalarsiz, 2026-12-03) |
+| `ish-tartibi/` | repodan tashqaridagi qoida fayllarining nusxalari (ism-familiyalarsiz; tuzilma 2026-12-11) |
 | `GEMINI.md` | Gemini (fayllarga kira olmaydigan AI) uchun o'qish tartibi va ish usuli |
 | `latex/` | **LaTeX ishlari** (alohida bo'lim, natija PDF): `latex/README.md` dan boshlanadi |
 
-**`ish-tartibi/` sinxroni:** `kurs_ishi/AGENTS.md`, `kurs_ishi/CLAUDE.md`, `talaba-anketa.md`, `topshiriq-andoza.md`,
-`materiallar/adabiyotlar-royxati.md` yoki `latex/materiallar/adabiyotlar-royxati.md` o'zgarsa — `ish-tartibi/` dagi
-nusxasini ham yangila (talaba ismlarisiz) va commit qil. Gemini faqat repodagi nusxani ko'radi.
+**Ish papkasi tuzilmasi (2026-12-11 dan):** `kurs_ishi/word/<fan>/` va `kurs_ishi/latex/<fan>/` — avval ish turi, ichida fan;
+har bir fan papkasida `fan.md` (fan pasporti + kitoblar ro'yxati), `adabiyotlar/`, `namuna/`, `talabalar/N.Familiya_Ism/`
+(raqamlash har fanda 1 dan). Batafsil: `ish-tartibi/ish-papkasi.md`.
+
+**`ish-tartibi/` sinxroni** (asl fayl → nusxa):
+
+| Asl fayl (`kurs_ishi/` da) | Nusxa |
+|---|---|
+| `CLAUDE.md` | `ish-tartibi/ish-papkasi.md` |
+| `word/AGENTS.md` | `ish-tartibi/word-yozish-tartibi.md` |
+| `talaba-anketa.md` | `ish-tartibi/talaba-anketa.md` |
+| `word/topshiriq-andoza.md` | `ish-tartibi/topshiriq-andoza.md` |
+| `word/<fan>/fan.md`, `latex/<fan>/fan.md` | `ish-tartibi/fan-<fan>.md` |
+
+Asl fayl o'zgarsa yoki yangi fan qo'shilsa — nusxasini ham yangila (talaba ismlarisiz) va commit qil.
+Gemini faqat repodagi nusxani ko'radi.
 
 ## Ish usuli
 
-- Matn `talabalar/N.Familiya_Ism/manba/matn/` da bo'limlarga bo'lib yoziladi; .docx har doim shu manbadan
+- Matn `word/<fan>/talabalar/N.Familiya_Ism/manba/matn/` da bo'limlarga bo'lib yoziladi; .docx har doim shu manbadan
   `dastur/` orqali qayta yig'iladi. Tayyor .docx qo'lda tahrirlanmaydi.
 - Formulalar Word'ning o'z formulasi (OMML) sifatida qo'yiladi, rasm sifatida emas.
 - Chizmalar kod orqali chiziladi; manba kodi talaba papkasidagi `manba/chizmalar/` da saqlanadi.

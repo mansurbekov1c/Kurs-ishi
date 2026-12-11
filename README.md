@@ -8,7 +8,7 @@ Talabalar uchun kurs ishi (Word) va mustaqil ish (LaTeX) tayyorlash qoidalari, s
 | Papka | Mazmuni |
 |---|---|
 | `qoidalar/` | Word kurs ishi yo'riqnomasi va sifat tekshiruvi |
-| `ish-tartibi/` | ish tartibi, Word yozish tartibi, anketa, topshiriq andozasi, adabiyotlar ro'yxatlari |
+| `ish-tartibi/` | ish papkasi tartibi (tuzilma: `word/<fan>/`, `latex/<fan>/`), Word yozish tartibi, anketa, topshiriq andozasi, fan pasportlari (`fan-*.md`: kitoblar ro'yxati) |
 | `dastur/` | `.docx` yig'uvchi dastur (`yigish.py`) |
 | `latex/` | LaTeX mustaqil ishi: yo'riqnoma, yozish tartibi, shablon |
 | `shablon/` | universitet logosi |

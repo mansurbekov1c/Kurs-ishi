@@ -1,12 +1,12 @@
 # LaTeX ishi — yo'riqnoma (MUSTAQIL ISH)
 
 LaTeX bo'limi Word kurs ishlaridan alohida: o'z adabiyotlari, namunasi va talabalari bor
-(`kurs_ishi/latex/`). Natija — **PDF** (XeLaTeX) va Overleaf'ga yuklasa bo'ladigan `.tex` manba.
+(`kurs_ishi/latex/<fan>/`). Natija — **PDF** (XeLaTeX) va Overleaf'ga yuklasa bo'ladigan `.tex` manba.
 Rahbarga **faqat PDF** beriladi; Overleaf zip — zaxira (so'ralsa beriladi, tuzatishlar uchun saqlanadi).
-Bu qoidalar birinchi namuna ("Tezlik potensiali" mustaqil ishi, `latex/materiallar/namuna/`, 2026-11-24 o'lchangan)
+Bu qoidalar birinchi namuna ("Tezlik potensiali" mustaqil ishi, `latex/<fan>/namuna/`, 2026-11-24 o'lchangan)
 asosida yozilgan va rahbar talablari bilan 2026-11-28 da yangilangan (muqova tartibi, KIRISH sarlavhasi,
 adabiyotlar ro'yxati yo'q, rasmlar). **2026-12-02:** rahbar izohlari va o'qituvchi QABUL QILGAN namuna
-("Gidrostatik bosim" mustaqil ishi, `latex/materiallar/namuna/`) bo'yicha yana yangilandi: mundarija yo'q,
+("Gidrostatik bosim" mustaqil ishi, `latex/<fan>/namuna/`) bo'yicha yana yangilandi: mundarija yo'q,
 alohida kirish yo'q, rasmlar = masala SHARTI sxemasi, tartib shart → rasm → yechim, o'nli vergul.
 Uslub (rasmlar ko'rinishi) uchun asosiy namuna — "Gidrostatik bosim" (qabul qilingan). Namuna bilan farq qilsa, SHU fayl ustun.
 Bu yerda yozilmagan mazmun qoidalari (til, ilmiy uslub, adabiyotlar haqiqiyligi) — umumiy

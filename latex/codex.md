@@ -1,11 +1,12 @@
 # LaTeX ishi — Codex uchun ko'rsatma
 
-Sen LaTeX bo'limidagi (`kurs_ishi/latex/`) talaba uchun ishni **LaTeX'da** yozasan va tayyor **PDF** yasaysan.
-Vazifa `latex/talabalar/N.Familiya_Ism/topshiriq.md` da beriladi (papka, anketa, adabiyotlar tanlovi va
+Sen LaTeX bo'limidagi (`kurs_ishi/latex/<fan>/`) talaba uchun ishni **LaTeX'da** yozasan va tayyor **PDF** yasaysan.
+Vazifa `latex/<fan>/talabalar/N.Familiya_Ism/topshiriq.md` da beriladi (papka, anketa, adabiyotlar tanlovi va
 topshiriqni Claude tayyorlaydi; matn, chizmalar, `.tex` va PDF'ni SEN tayyorlaysan).
 Ish davomida foydalanuvchidan savol so'rama: eng oqilona qarorni o'zing qabul qil va `manba/hisobot.md` ga yoz.
 Sen `kurs_ishi/` papkasida ishga tushirilasan (Windows sandbox ish papkasidan tashqarini o'qiy olmaydi) —
-barcha yo'llar `kurs_ishi/` ga nisbatan. `AGENTS.md` (Word kurs ishlari) bu vazifaga TEGISHLI EMAS.
+barcha yo'llar `kurs_ishi/` ga nisbatan. `word/AGENTS.md` (Word kurs ishlari) bu vazifaga TEGISHLI EMAS.
+`<fan>` — fan papkasi (masalan `suyuqlik-va-gaz-mexanikasi`), u topshiriq yo'lidan ko'rinadi.
 
 ## 1. Boshlashdan oldin o'qi (to'liq)
 
@@ -13,8 +14,8 @@ barcha yo'llar `kurs_ishi/` ga nisbatan. `AGENTS.md` (Word kurs ishlari) bu vazi
 2. `Kurs-ishi/qoidalar/yoriqnoma.md` — faqat 11 (adabiyotlar) va 12 (til) bo'limlari.
 3. `Kurs-ishi/latex/shablon/` — ish SHU shablondan boshlanadi: papkani butunligicha `manba/tex/` ga nusxala,
    `asosiy.tex` → `main.tex`, `malumot.tex` ni to'ldir (shablon `README.md` siga qara).
-4. `latex/materiallar/adabiyotlar-royxati.md` va `latex/materiallar/namuna/` — kitoblar va namuna ish (shakl uchun).
-5. `latex/talabalar/N.Familiya_Ism/topshiriq.md` va `manba/malumot.md`.
+4. `latex/<fan>/fan.md` (fan pasporti, kitoblar ro'yxati) va `latex/<fan>/namuna/` — kitoblar va namuna ish (shakl uchun).
+5. `latex/<fan>/talabalar/N.Familiya_Ism/topshiriq.md` va `manba/malumot.md`.
 
 Ustunlik: `topshiriq.md` > `latex/yoriqnoma.md` > umumiy `yoriqnoma.md`.
 
@@ -30,7 +31,7 @@ Hech narsani o'zing o'rnatma (MiKTeX paketlari ham — sandbox'da tarmoq yo'q). 
 
 ## 3. Fayllar qayerga (qat'iy)
 
-Faqat `latex/talabalar/N.Familiya_Ism/` ichiga yoz:
+Faqat `latex/<fan>/talabalar/N.Familiya_Ism/` ichiga yoz:
 ```
 N.Familiya_Ism/
 ├── Familiya_Ism.pdf          ← tayyor ish
@@ -45,7 +46,7 @@ N.Familiya_Ism/
     ├── hisob/                ← raqamli hisob kodi va natijalari (bo'lsa)
     └── tekshiruv/            ← vaqtinchalik: .log, .aux, bet rasmlari; ish oxirida tozalanadi
 ```
-Boshqa joyga yozma. `Kurs-ishi/` va `latex/materiallar/` — FAQAT O'QISH. Boshqa talabalar papkasiga tegma.
+Boshqa joyga yozma. `Kurs-ishi/`, `latex/<fan>/fan.md`, `latex/<fan>/adabiyotlar/` va `latex/<fan>/namuna/` — FAQAT O'QISH. Boshqa talabalar papkasiga tegma.
 
 ## 4. Ish tartibi
 

@@ -1,12 +1,14 @@
-> **Nusxa.** Asli kompyuterda: `kurs_ishi/AGENTS.md (Word kurs ishini yozish tartibi)`. Repoga 2026-12-03 da qo'shilgan, talaba ismlari olib tashlangan.
-> Ichidagi yo'llar `kurs_ishi/` papkasiga nisbatan yozilgan: `Kurs-ishi/...` = shu repo.
+> **Nusxa.** Asli kompyuterda: `kurs_ishi/word/AGENTS.md` (Word kurs ishini yozish tartibi). Repoga 2026-12-03 da qo'shilgan, tuzilma 2026-12-11 da yangilangan;
+> talaba ismlari olib tashlangan. Ichidagi yo'llar `kurs_ishi/` papkasiga nisbatan yozilgan: `Kurs-ishi/...` = shu repo.
 
-# Kurs ishi — Codex uchun ko'rsatma (AGENTS.md)
+# Word kurs ishi — Codex uchun ko'rsatma (word/AGENTS.md)
 
 > Vazifa `latex/` papkasidagi talaba uchun bo'lsa — bu fayl EMAS, `Kurs-ishi/latex/codex.md` amal qiladi.
+> Barcha yo'llar `kurs_ishi/` ga nisbatan (Codex shu papkada ishga tushiriladi). `<fan>` — fan papkasi,
+> masalan `analitik-mexanika`, `sonli-usullar`.
 
 Sen bu papkada (`kurs_ishi/`) talaba uchun kurs ishini yozasan va tayyor Word (.docx) fayl yasaysan.
-Vazifa `talabalar/N.Familiya_Ism/topshiriq.md` faylida beriladi. Papkani, anketani, adabiyotlar
+Vazifa `word/<fan>/talabalar/N.Familiya_Ism/topshiriq.md` faylida beriladi. Papkani, anketani, adabiyotlar
 tanlovini va topshiriqni Claude tayyorlaydi; matn, chizmalar va .docx ni SEN tayyorlaysan.
 Ish davomida foydalanuvchidan savol so'rama (u yonida bo'lmasligi mumkin): eng oqilona qarorni o'zing
 qabul qil va nima qilganingni `manba/hisobot.md` ga yoz.
@@ -16,10 +18,10 @@ qabul qil va nima qilganingni `manba/hisobot.md` ga yoz.
 1. `Kurs-ishi/qoidalar/yoriqnoma.md` — ASOSIY qoidalar (muqova, tuzilma, formatlash, formulalar, rasmlar, adabiyotlar).
 2. `Kurs-ishi/qoidalar/sifat-tekshiruvi.md` — topshirishdan oldingi tekshiruv.
 3. `Kurs-ishi/dastur/README.md` — Word yig'uvchi dastur va matn belgilash jadvali.
-4. `materiallar/adabiyotlar-royxati.md` — kitoblar ro'yxati, mazmuni, adabiyotlar ro'yxatiga yoziladigan tayyor satrlar.
-5. `talabalar/N.Familiya_Ism/topshiriq.md` va `manba/malumot.md` — shu talabaning vazifasi.
+4. `word/<fan>/fan.md` — shu fanning kitoblari ro'yxati, mazmuni, adabiyotlar ro'yxatiga yoziladigan tayyor satrlar.
+5. `word/<fan>/talabalar/N.Familiya_Ism/topshiriq.md` va `manba/malumot.md` — shu talabaning vazifasi.
 
-`yoriqnoma.md` da "materiallar/adabiyotlar/" deyilgan joyda — `topshiriq.md` da ko'rsatilgan papka(lar) tushuniladi.
+Kitoblar `word/<fan>/adabiyotlar/` da (qaysilari kerakligi `topshiriq.md` da), shakl namunasi `word/namuna/` da.
 `topshiriq.md` yoriqnomaga zid bo'lsa — `topshiriq.md` ustun (u aniq shu talaba uchun).
 
 ## 2. Muhitni tekshir (birinchi qadam)
@@ -36,7 +38,7 @@ buzilgan fayl "tayyor" hisoblanmaydi.
 
 ## 3. Fayllar qayerga yoziladi (qat'iy)
 
-- Faqat shu talabaning papkasi `talabalar/N.Familiya_Ism/` ichiga yoz:
+- Faqat shu talabaning papkasi `word/<fan>/talabalar/N.Familiya_Ism/` ichiga yoz:
   - `manba/matn/` — matn bo'limlari (`01_kirish.md`, `02_1_....md`, `02_2_....md`, `02_3_....md`, `03_xulosa.md`, `04_adabiyotlar.md`);
   - `manba/chizmalar/` — rasmlar (.png) va ularni chizadigan kod (.py);
   - `manba/hisob/` — mavzuda raqamli hisob bo'lsa, hisoblash kodi va natijalari;
@@ -46,7 +48,7 @@ buzilgan fayl "tayyor" hisoblanmaydi.
 - Bu ro'yxatdan boshqa papka/fayl yaratma (o'rnatish fayllari, kesh, `muhit/`, `tmp/` va h.k.).
   Vaqtinchalik fayl kerak bo'lsa — `manba/tekshiruv/` ichida, ish oxirida o'chir.
 - `Kurs-ishi/` (git repo) ni FAQAT O'QI. Unga hech narsa yozma, git commit/push qilma.
-- `materiallar/` ni FAQAT O'QI (kitoblarni o'zgartirma, ko'chirma, o'chirma).
+- `word/<fan>/adabiyotlar/`, `word/<fan>/fan.md` va `word/namuna/` ni FAQAT O'QI (kitoblarni o'zgartirma, ko'chirma, o'chirma).
 - Boshqa talabalar papkalariga tegma.
 - Tayyor .docx ni qo'lda tahrirlama: o'zgarish faqat `manba/` orqali, keyin qayta yig'iladi.
 
@@ -77,7 +79,7 @@ buzilgan fayl "tayyor" hisoblanmaydi.
 5. **Chizmalar.** 3–5 ta (odatda 4) rasm, matplotlib bilan, 300 dpi, oq fon, rasm ichida sarlavha YO'Q,
    yozuvlar o'zbekcha lotin, shrift ≥ 12, `usetex` yo'q. Har biri matnda bir marta havola qilinib izohlanadi.
    Rasm kodi `manba/chizmalar/` da qoladi.
-6. **Yig'.** `kurs_ishi/` papkasidan: `python Kurs-ishi/dastur/yigish.py talabalar/N.Familiya_Ism`
+6. **Yig'.** `kurs_ishi/` papkasidan: `python Kurs-ishi/dastur/yigish.py word/<fan>/talabalar/N.Familiya_Ism`
    (to'liq rejim). Dastur har bir bet oxiridagi bo'sh joyni chiqaradi; "to'lmagan" betlar uchun matnni
    (jumla qo'shish/qisqartirish, rasm o'rnini almashtirish) `manba/matn/` da tuzatib qayta yig' (5 martagacha).
 7. **Tekshir.** `sifat-tekshiruvi.md` bo'yicha. Qo'shimcha: har bir `@eq:` va `@rasm:` mavjud nomga ishora

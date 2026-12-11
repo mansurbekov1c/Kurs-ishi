@@ -16,7 +16,7 @@ Standart qiymatlar (talaba boshqacha bermasa shular ishlatiladi):
 Fakultet, kafedra, yo'nalish, guruh va yil muqovada yoziladi (4-bo'lim).
 
 Kurs ishi Urganch davlat universiteti talabasi nomidan, o'zbek tilida (lotin yozuvi), ilmiy
-uslubda yoziladi. Matn foydalanuvchi bergan adabiyotlarga (`materiallar/adabiyotlar/`) **va internetdan
+uslubda yoziladi. Matn foydalanuvchi bergan adabiyotlarga (fan papkasidagi `adabiyotlar/`, masalan `word/analitik-mexanika/adabiyotlar/`) **va internetdan
 topilgan manbalarga** birgalikda tayanadi (11-bo'lim).
 
 ## 1. Fayl va hajm

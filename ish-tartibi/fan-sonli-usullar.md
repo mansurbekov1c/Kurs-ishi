@@ -1,13 +1,22 @@
-> **Nusxa.** Asli kompyuterda: `kurs_ishi/materiallar/adabiyotlar-royxati.md`. Repoga 2026-12-03 da qo'shilgan, talaba ismlari olib tashlangan.
-> Ichidagi yo'llar `kurs_ishi/` papkasiga nisbatan yozilgan: `Kurs-ishi/...` = shu repo.
+> **Nusxa.** Asli kompyuterda: `kurs_ishi/word/sonli-usullar/fan.md`. Repoga 2026-12-03 da qo'shilgan, tuzilma 2026-12-11 da yangilangan;
+> talaba ismlari olib tashlangan. Ichidagi yo'llar `kurs_ishi/` papkasiga nisbatan yozilgan: `Kurs-ishi/...` = shu repo.
 
-# Adabiyotlar ro'yxati (yangi chat avval shuni o'qiydi)
+# Fan: Sonli usullar — WORD kurs ishi
+
+| Maydon | Qiymat |
+|---|---|
+| Fan nomi (muqovada) | anketada qanday yozilgan bo'lsa, shunday (masalan "Sonli usullar") |
+| Anketada shunday yozilishi mumkin | Sonli usullar, Hisoblash usullari, Hisoblash metodlari |
+| Ish turi | **Word kurs ishi** (`.docx`) — `word/AGENTS.md`, `Kurs-ishi/qoidalar/yoriqnoma.md` |
+| Kitoblar | `word/sonli-usullar/adabiyotlar/` |
+| Namuna (shakl) | `word/namuna/` |
+| Talabalar | `word/sonli-usullar/talabalar/N.Familiya_Ism/` (raqamlash shu fan ichida, 1 dan) |
 
 Maqsad: yangi talaba kelganda kerakli kitoblarni shu yerdan tanlash, PDF'larni boshidan ochmaslik.
 Yangi kitob qo'shilganda yoki bo'lim mazmuni aniqlanganda shu faylni yangila.
 Barcha satrlar adabiyotlar ro'yxatiga yoziladigan ko'rinishda (kirill kitoblar lotinga o'girilgan).
 
-## adabiyotlar2/ — HISOBLASH USULLARI (sonli usullar) — mazmuni tekshirilgan (2026-11-12)
+## adabiyotlar/ — mazmuni tekshirilgan (2026-11-12)
 
 Hammasi matn qatlamli PDF (skaner emas). Isroilov va Abdulhamidov kitoblari kirillda: matn OCR dan olingan,
 formulalar buzilgan bo'lishi mumkin — formulani kitobdan olganda mustaqil tekshir.
@@ -30,22 +39,3 @@ Mavzu → kitob/bob (qisqa yo'l):
 - Chegaraviy masalalar: Ismatullayev VIII; Isroilov 2-qism 9-bob.
 - Xususiy hosilali tenglamalar: Ismatullayev IX; Isroilov 2-qism 10-bob.
 - Mexanika bilan bog'liq mavzu (masalan, tebranish tenglamasini Runge–Kutta bilan yechish): Ismatullayev VII + Isroilov 2-qism 8-bob.
-
-## adabiyotlar/ — ANALITIK MEXANIKA — mazmuni hali TEKSHIRILMAGAN
-
-Faqat fayl nomlari ma'lum. Birinchi marta ishlatilganda mundarijasini o'qib, yuqoridagi jadval kabi to'ldir
-(adabiyotlar ro'yxati uchun satr titul varag'idan). Avval taklif qilingan Landau–Lifshits, Goldstein, Targ bu papkada YO'Q.
-
-- `Analitik mex_Yavidov.pdf`
-- `Analitik mexanika Tojiboyev.pdf`
-- `Analitik mexanika majmua.doc`
-- `Analitik mexanika ruscha kitob.pdf` (hajmi `АНАЛИТИЧЕСКАЯ_МЕХАНИКА_Загоруйко_М_Г.pdf` bilan bir xil — ehtimol bir xil fayl)
-- `Analitik-mexanikadan-masalalar-echish.-Курбонов.pdf`
-- `Aналитической_механике_Ф_Р_Гантмахер_Лекции_по_аналитической_механике.pdf`
-- `АНАЛИТИЧЕСКАЯ_МЕХАНИКА_Г_Л_Коткин.pdf`
-- `АНАЛИТИЧЕСКАЯ_МЕХАНИКА_Загоруйко_М_Г.pdf`
-- `analitik mexanika Dalamber prinspi.pdf`
-- `analitik mexanika sam.pdf`
-
-## namuna/
-- namuna `.docx` — o'tgan yilgi namuna kurs ishi (shakl uchun; mazmunidan nusxa olinmaydi).

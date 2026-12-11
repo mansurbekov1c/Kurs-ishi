@@ -24,10 +24,14 @@ Qoidalardagi yo'llar kompyuterdagi `kurs_ishi/` papkasiga nisbatan yozilgan:
 | Qoidada yozilgan | Ma'nosi |
 |---|---|
 | `Kurs-ishi/...` | **shu repo** (masalan `Kurs-ishi/qoidalar/yoriqnoma.md` = repodagi `qoidalar/yoriqnoma.md`) |
-| `kurs_ishi/AGENTS.md`, `kurs_ishi/CLAUDE.md`, `topshiriq-andoza.md`, `talaba-anketa.md`, `adabiyotlar-royxati.md` | nusxalari repoda: `ish-tartibi/` papkasi (pastdagi jadval) |
-| `talabalar/N.Familiya_Ism/` | Word talabasining papkasi (kompyuterda, repoda yo'q) |
-| `latex/talabalar/N.Familiya_Ism/` | LaTeX talabasining papkasi (kompyuterda) |
-| `materiallar/`, `latex/materiallar/` | kitoblar va namunalar (kompyuterda) |
+| `kurs_ishi/CLAUDE.md`, `word/AGENTS.md`, `word/topshiriq-andoza.md`, `talaba-anketa.md`, `<fan>/fan.md` | nusxalari repoda: `ish-tartibi/` papkasi (pastdagi jadval; `fan.md` → `ish-tartibi/fan-<fan>.md`) |
+| `word/<fan>/talabalar/N.Familiya_Ism/` | Word talabasining papkasi (kompyuterda, repoda yo'q) |
+| `latex/<fan>/talabalar/N.Familiya_Ism/` | LaTeX talabasining papkasi (kompyuterda) |
+| `word/<fan>/adabiyotlar/`, `word/namuna/`, `latex/<fan>/adabiyotlar/`, `latex/<fan>/namuna/` | kitoblar va namunalar (kompyuterda) |
+
+Tuzilma: avval ish turi (`word/` yoki `latex/`), ichida fan papkasi (`<fan>`). Hozirgi fanlar:
+`word/analitik-mexanika`, `word/sonli-usullar`, `latex/suyuqlik-va-gaz-mexanikasi`. Fanni anketadagi nomidan
+`fan-<fan>.md` lardagi "Anketada shunday yozilishi mumkin" qatori bo'yicha aniqla; mos kelmasa foydalanuvchidan so'ra.
 
 ## 2. O'qish tartibi
 
@@ -43,7 +47,7 @@ Repo: https://github.com/mansurbekov1c/Kurs-ishi — har bir faylni "raw" havola
 | 3 | `ish-tartibi/word-yozish-tartibi.md` | matnni yozish tartibi: so'z soni, masala shakli, chizmalar, tekshiruv |
 | 4 | `dastur/README.md` | matn belgilash (`#`, `$$ $$ {#nom}`, `!rasm`) va `.docx` yig'ish |
 | 5 | `qoidalar/sifat-tekshiruvi.md` | topshirishdan oldingi tekshiruv |
-| 6 | `ish-tartibi/adabiyotlar-word.md` | qaysi kitob qaysi mavzuga, tayyor bibliografik satrlar |
+| 6 | `ish-tartibi/fan-<fan>.md` (`fan-analitik-mexanika.md`, `fan-sonli-usullar.md`) | qaysi kitob qaysi mavzuga, tayyor bibliografik satrlar |
 | 7 | `ish-tartibi/talaba-anketa.md`, `ish-tartibi/topshiriq-andoza.md` | talabadan nima so'raladi; topshiriq shakli |
 
 ### B. LaTeX mustaqil ishi (foydalanuvchi "LaTeX" desa)
@@ -55,7 +59,7 @@ Repo: https://github.com/mansurbekov1c/Kurs-ishi — har bir faylni "raw" havola
 | 3 | `latex/codex.md` | yozish tartibi: 15 masala, shart sxemalari, kompilyatsiya, tekshiruv |
 | 4 | `latex/shablon/README.md` + `latex/shablon/` dagi `.tex` fayllar | ish SHU shablondan boshlanadi |
 | 5 | `qoidalar/yoriqnoma.md` — faqat 11, 12-bo'limlar | adabiyot haqiqiyligi, til |
-| 6 | `ish-tartibi/adabiyotlar-latex.md` | amaliy to'plam mavzulari (15 masala qaysi betda), darslik boblari |
+| 6 | `ish-tartibi/fan-suyuqlik-va-gaz-mexanikasi.md` | amaliy to'plam mavzulari (15 masala qaysi betda), darslik boblari |
 | 7 | `latex/topshiriq-andoza.md` | topshiriq shakli |
 
 Ustunlik: aniq talaba uchun yozilgan topshiriq > ish turining yoriqnomasi > umumiy `qoidalar/yoriqnoma.md`.
@@ -65,8 +69,8 @@ Ustunlik: aniq talaba uchun yozilgan topshiriq > ish turining yoriqnomasi > umum
 1. **Anketa.** Familiya Ism, guruh, fan, mavzu, rahbar — yetishmasa so'ra. Qolgan maydonlar — yoriqnomadagi standart qiymatlar.
 2. **Reja.** Adabiyotlar ro'yxatidan mos kitob va bob/betlarni tanla; 2.1–2.3 bo'lim nomlarini (Word) yoki
    to'plam mavzusini (LaTeX) taklif qil. Foydalanuvchidan kerakli kitob betlarini yuklashni so'ra.
-3. **Papka.** Foydalanuvchiga qaysi papkani ochishni ayt: `talabalar/N.Familiya_Ism/manba/` (Word) yoki
-   `latex/talabalar/N.Familiya_Ism/manba/` (LaTeX). N = shu papkadagi eng katta raqam + 1 (foydalanuvchidan so'ra).
+3. **Papka.** Foydalanuvchiga qaysi papkani ochishni ayt: `word/<fan>/talabalar/N.Familiya_Ism/manba/` (Word) yoki
+   `latex/<fan>/talabalar/N.Familiya_Ism/manba/` (LaTeX). N = shu fan `talabalar/` papkasidagi eng katta raqam + 1 (foydalanuvchidan so'ra).
 4. **Fayllar.** Har bir faylni alohida, **to'liq** ber (qisqartirma, "...davomi" deb tashlab ketma):
    - fayl yo'lini sarlavha qilib yoz, masalan: **`manba/matn/02_1_lagranj.md`**, keyin bitta kod blokida butun matn;
    - bir javobda 1–2 ta fayl; uzun bo'lim bo'lsa foydalanuvchi "davom et" deydi;
@@ -74,8 +78,8 @@ Ustunlik: aniq talaba uchun yozilgan topshiriq > ish turining yoriqnomasi > umum
    - LaTeX: `manba/malumot.md`, `manba/tex/malumot.tex`, `manba/tex/bolimlar/*.tex`, `manba/chizmalar/*.py`, `manba/manbalar.md`.
 5. **Hisob.** Masalalardagi har bir raqamli javobni o'zing (kod bilan) hisoblab tekshir; tekshira olmasang — ochiq ayt.
 6. **Yig'ish** — buyruqni foydalanuvchi o'z kompyuterida (`kurs_ishi` papkasida, PowerShell) ishga tushiradi:
-   - chizmalar: `python talabalar/N.Familiya_Ism/manba/chizmalar/<fayl>.py`
-   - Word: `python Kurs-ishi/dastur/yigish.py talabalar/N.Familiya_Ism` — dastur har bir bet oxiridagi bo'sh joyni chiqaradi;
+   - chizmalar: `python word/<fan>/talabalar/N.Familiya_Ism/manba/chizmalar/<fayl>.py`
+   - Word: `python Kurs-ishi/dastur/yigish.py word/<fan>/talabalar/N.Familiya_Ism` — dastur har bir bet oxiridagi bo'sh joyni chiqaradi;
      foydalanuvchi natijani senga yuboradi, sen matnni moslaysan (`ish-papkasi.md` da LibreOffice/Word eslatmalari bor).
    - LaTeX: shablonni `manba/tex/` ga nusxalash, `asosiy.tex` → `main.tex`, `manba/tex/` ichida
      `xelatex -interaction=nonstopmode -halt-on-error main.tex` (2 marta). Yoki Overleaf (XeLaTeX) — `latex/shablon/README.md`.

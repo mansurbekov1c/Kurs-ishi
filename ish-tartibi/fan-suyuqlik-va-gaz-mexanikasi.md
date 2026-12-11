@@ -1,13 +1,21 @@
-> **Nusxa.** Asli kompyuterda: `kurs_ishi/latex/materiallar/adabiyotlar-royxati.md`. Repoga 2026-12-03 da qo'shilgan, talaba ismlari olib tashlangan.
-> Ichidagi yo'llar `kurs_ishi/` papkasiga nisbatan yozilgan: `Kurs-ishi/...` = shu repo.
+> **Nusxa.** Asli kompyuterda: `kurs_ishi/latex/suyuqlik-va-gaz-mexanikasi/fan.md`. Repoga 2026-12-03 da qo'shilgan, tuzilma 2026-12-11 da yangilangan;
+> talaba ismlari olib tashlangan. Ichidagi yo'llar `kurs_ishi/` papkasiga nisbatan yozilgan: `Kurs-ishi/...` = shu repo.
 
-# LaTeX ishlari — adabiyotlar ro'yxati (yangi chat avval shuni o'qiydi)
+# Fan: Suyuqlik va gazlar mexanikasi — LaTeX MUSTAQIL ISHI
+
+| Maydon | Qiymat |
+|---|---|
+| Fan nomi (muqovada) | Suyuqlik va gazlar mexanikasi (namunadagi rasmiy nom) |
+| Anketada shunday yozilishi mumkin | Suyuqlik va gazlar mexanikasi, Suyuqliklar va gazlar mexanikasi, Suyuqlik va gaz mexanikasi |
+| Ish turi | **LaTeX mustaqil ish** (PDF, so'ralsa Overleaf zip) — `Kurs-ishi/latex/README.md`, `Kurs-ishi/latex/yoriqnoma.md` |
+| Kitoblar | `latex/suyuqlik-va-gaz-mexanikasi/adabiyotlar/` |
+| Namuna | `latex/suyuqlik-va-gaz-mexanikasi/namuna/` |
+| Talabalar | `latex/suyuqlik-va-gaz-mexanikasi/talabalar/N.Familiya_Ism/` (raqamlash shu fan ichida, 1 dan) |
 
 Maqsad: yangi talaba kelganda kerakli kitoblarni shu yerdan tanlash, PDF'larni boshidan ochmaslik.
 Yangi kitob qo'shilganda yoki bo'lim mazmuni aniqlanganda shu faylni yangila.
-Bu ro'yxat Word kurs ishlarinikidan (`kurs_ishi/materiallar/`) ALOHIDA.
 
-## adabiyotlar/ — SUYUQLIK VA GAZLAR MEXANIKASI — mazmuni tekshirilgan (2026-11-24)
+## adabiyotlar/ — mazmuni tekshirilgan (2026-11-24)
 
 | Fayl | Adabiyotlar ro'yxati uchun satr | Tili | Mazmuni |
 |---|---|---|---|

@@ -1,9 +1,9 @@
-> **Nusxa.** Asli kompyuterda: `kurs_ishi/CLAUDE.md (ish papkasi tartibi: yangi talaba, tuzatish, papka tuzilishi)`. Repoga 2026-12-03 da qo'shilgan, talaba ismlari olib tashlangan.
-> Ichidagi yo'llar `kurs_ishi/` papkasiga nisbatan yozilgan: `Kurs-ishi/...` = shu repo.
+> **Nusxa.** Asli kompyuterda: `kurs_ishi/CLAUDE.md` (ish papkasi tartibi: tuzilma, yangi talaba, tuzatish). Repoga 2026-12-03 da qo'shilgan, tuzilma 2026-12-11 da yangilangan;
+> talaba ismlari olib tashlangan. Ichidagi yo'llar `kurs_ishi/` papkasiga nisbatan yozilgan: `Kurs-ishi/...` = shu repo.
 
 # Kurs ishlari — ish papkasi (kichik yo'riqnoma)
 
-Bu papka talabalar uchun kurs ishlari tayyorlanadigan joy.
+Bu papka talabalar uchun kurs ishlari (Word) va mustaqil ishlar (LaTeX) tayyorlanadigan joy.
 GitHub repo ("katta xotira"): https://github.com/mansurbekov1c/Kurs-ishi
 Uning nusxasi shu papkadagi `Kurs-ishi/` da turibdi — ishni shu nusxa bilan qil.
 
@@ -15,18 +15,37 @@ Uning nusxasi shu papkadagi `Kurs-ishi/` da turibdi — ishni shu nusxa bilan qi
    - `Kurs-ishi/qoidalar/yoriqnoma.md` — kurs ishi qanday yoziladi (ASOSIY)
    - `Kurs-ishi/qoidalar/sifat-tekshiruvi.md` — topshirishdan oldingi tekshiruv
    - `Kurs-ishi/dastur/README.md` — Word faylni qanday yig'ish
-   - `AGENTS.md` (shu papkada) — Codex uchun ko'rsatma; Codex nima qilishini bil
-   - `materiallar/adabiyotlar-royxati.md` — qaysi kitob qaysi mavzuga mos
+   - `word/AGENTS.md` — Codex uchun ko'rsatma (Word); Codex nima qilishini bil
+   - `talabalar-royxati.md` — kim, qaysi tur, qaysi fandan yozdirgan
 3. Foydalanuvchi yangi talaba bersa — "Yangi talaba" tartibi, mavjud talabani tuzatishni
-   so'rasa — "Tuzatish" tartibi.
+   so'rasa — "Tuzatish" tartibi. Kerakli fanning `fan.md` sini ish boshlanganda o'qi.
 
-## IKKI BO'LIM: Word yoki LaTeX
+## TUZILMA: avval ish turi (Word / LaTeX), ichida fan
 
-- **Word kurs ishi** (odatiy) — shu faylning qolgan qismi: `materiallar/`, `talabalar/`, natija `.docx`.
-- **LaTeX ishi** — foydalanuvchi "LaTeX" desa. Butunlay alohida bo'lim: `latex/` papkasi (o'z adabiyotlari,
-  namunasi, talabalari — raqamlash 1 dan), natija PDF + Overleaf zip. Yuqoridagi 2-banddagi Word fayllari
-  (`dastur/README.md`, `AGENTS.md`, `materiallar/adabiyotlar-royxati.md`) o'rniga
-  **`Kurs-ishi/latex/README.md`** ni o'qi va undagi tartibga amal qil. Word bo'limi papkalariga tegma.
+Ish turi fanga bog'liq va ikkalasi butunlay alohida dunyo (dasturi, qoidasi, natijasi boshqa):
+
+- **`word/`** — Word kurs ishlari (natija `.docx`, `Kurs-ishi/dastur/yigish.py` bilan yig'iladi).
+- **`latex/`** — LaTeX mustaqil ishlari (natija PDF, so'ralsa Overleaf zip; MiKTeX/xelatex). LaTeX ishida yuqoridagi
+  2-banddagi Word fayllari (`dastur/README.md`, `word/AGENTS.md`) o'rniga **`Kurs-ishi/latex/README.md`** ni o'qi
+  va undagi tartibga amal qil. Word bo'limi papkalariga tegma.
+
+Har bir fan papkasi (`word/<fan>/`, `latex/<fan>/`) bir xil tuzilgan:
+`fan.md` (fan pasporti: nomi, anketadagi yozilishlari, ish turi, kitoblar jadvali, mavzu → bob),
+`adabiyotlar/` (kitoblar), `namuna/` (bo'lsa), `talabalar/N.Familiya_Ism/` (raqamlash har fanda 1 dan).
+
+Hozirgi fanlar:
+
+| Fan | Papka | Ish turi |
+|---|---|---|
+| Analitik mexanika | `word/analitik-mexanika/` | Word kurs ishi |
+| Sonli usullar | `word/sonli-usullar/` | Word kurs ishi |
+| Suyuqlik va gazlar mexanikasi | `latex/suyuqlik-va-gaz-mexanikasi/` | LaTeX mustaqil ishi |
+
+**Fanni aniqlash:** anketadagi fan nomini har bir `fan.md` dagi "Anketada shunday yozilishi mumkin" qatori bilan
+solishtir — mos kelgan fan papkasi ishlatiladi, ish turi o'sha papkadan (`word/` yoki `latex/`) kelib chiqadi.
+Mos fan yo'q yoki shubhali bo'lsa — foydalanuvchidan so'ra: qaysi tur (Word/LaTeX) va qaysi kitoblar. Yangi fan
+uchun `word/<fan>/` yoki `latex/<fan>/` ochiladi (papka nomi kichik harf, defis bilan, apostrofsiz), unga `fan.md`
+(mavjudlari andoza), `adabiyotlar/`, `talabalar/` yaratiladi va shu fayldagi jadvalga qator qo'shiladi.
 
 ## ISH TAQSIMOTI (2026-11-12 dan): kurs ishini CODEX yozadi
 
@@ -35,6 +54,7 @@ Foydalanuvchida Claude Pro tugagan; kurs ishining matnini, chizmalarini va .docx
 adabiyotlarni tanlash, Codex uchun `topshiriq.md` yozish, foydalanuvchiga ishga tushirish buyrug'ini
 berish, tayyor natijani tekshirib fayl joylashuvini tartibga solish. Claude matn yozmaydi va
 .docx yig'maydi (foydalanuvchi aniq so'ramaguncha). Sabab: Claude limiti tez tugaydi.
+Foydalanuvchi "Codex yo'q, o'zing qil" desa — xuddi shu qoidalar bo'yicha ishni Claude o'zi bajaradi.
 Claude chat (claude.ai/desktop ilovasi) ichidagi qurilma shelli Codex'ni ishga tushira OLMAYDI (u Linux sandbox,
 Codex o'rnatilmagan, OpenAI'ga tarmoq yo'q) — u holda buyruqni foydalanuvchi o'z terminalida ishga tushiradi.
 Agar Claude Code foydalanuvchining O'Z kompyuterida, `kurs_ishi` papkasida ishlayotgan bo'lsa (`codex --version`
@@ -46,31 +66,34 @@ buyruq berib o'tirmaydi. Codex ishlayotganda Claude hech narsa yozmaydi (Claude 
 ```
 kurs_ishi/                      ← shu papka (GitHub'ga KETMAYDI)
 ├── CLAUDE.md                   ← shu fayl (Claude uchun)
-├── AGENTS.md                   ← Codex uchun ko'rsatma
-├── talaba-anketa.md            ← talabadan olinadigan ma'lumotlar shakli
-├── topshiriq-andoza.md         ← Codex topshirig'i andozasi
-├── materiallar/
-│   ├── adabiyotlar-royxati.md  ← kitoblar ro'yxati, mazmuni, bibliografik satrlar
-│   ├── namuna/                 ← o'tgan yilgi namuna kurs ishi
-│   ├── adabiyotlar/            ← analitik mexanika kitoblari (PDF, DOC)
-│   └── adabiyotlar2/           ← hisoblash usullari kitoblari (PDF)
-├── talabalar/
-│   ├── 1.Familiya_Ism/          ← har bir talaba uchun raqamlangan papka
-│   │   ├── Familiya_Ism.docx        ← tayyor kurs ishi
-│   │   ├── Familiya_Ism.pdf         ← PDF (foydalanuvchi o'zi qo'yadi)
-│   │   ├── topshiriq.md             ← Codex'ga vazifa (Claude yozadi)
-│   │   └── manba/                   ← ish fayllari
-│   │       ├── malumot.md           ← anketa + o'zgarishlar tarixi
-│   │       ├── manbalar.md, hisobot.md   ← Codex yozadi
-│   │       ├── matn/                ← manba matn (bo'limlarga bo'lingan)
-│   │       └── chizmalar/           ← rasmlar va ularning manba kodi
-│   └── 2.Familiya_Ism/
-├── latex/                      ← LaTeX ishlari bo'limi (alohida; Kurs-ishi/latex/README.md)
+├── AGENTS.md                   ← Codex uchun yo'naltiruvchi (word/ yoki latex/ ko'rsatmasiga)
+├── talaba-anketa.md            ← talabadan olinadigan ma'lumotlar shakli (ikkala tur uchun)
+├── talabalar-royxati.md        ← barcha ishlar jadvali: talaba | guruh | tur | fan | mavzu | papka
+├── word/                       ← WORD KURS ISHLARI (.docx)
+│   ├── AGENTS.md               ← Codex uchun ko'rsatma (Word)
+│   ├── topshiriq-andoza.md     ← Codex topshirig'i andozasi (Word)
+│   ├── namuna/                 ← o'tgan yilgi namuna kurs ishi (shakl uchun, barcha Word fanlari)
+│   ├── analitik-mexanika/
+│   │   ├── fan.md              ← fan pasporti + kitoblar ro'yxati
+│   │   ├── adabiyotlar/        ← kitoblar (PDF, DOC)
+│   │   └── talabalar/
+│   │       └── 1.Familiya_Ism/
+│   │           ├── Familiya_Ism.docx     ← tayyor kurs ishi
+│   │           ├── Familiya_Ism.pdf      ← PDF (foydalanuvchi o'zi qo'yadi)
+│   │           ├── topshiriq.md          ← Codex'ga vazifa (Claude yozadi)
+│   │           └── manba/                ← ish fayllari
+│   │               ├── malumot.md        ← anketa + o'zgarishlar tarixi
+│   │               ├── manbalar.md, hisobot.md   ← Codex yozadi
+│   │               ├── matn/             ← manba matn (bo'limlarga bo'lingan)
+│   │               └── chizmalar/        ← rasmlar va ularning manba kodi
+│   └── sonli-usullar/          ← xuddi shunday: fan.md, adabiyotlar/, talabalar/
+├── latex/                      ← LATEX MUSTAQIL ISHLARI (PDF + zip; Kurs-ishi/latex/README.md)
 │   ├── AGENTS.md               ← Codex uchun (Kurs-ishi/latex/codex.md ga yo'naltiradi)
-│   ├── materiallar/            ← adabiyotlar-royxati.md, adabiyotlar/, namuna/
-│   └── talabalar/              ← N.Familiya_Ism/ (Familiya_Ism.pdf, _overleaf.zip, topshiriq.md, manba/)
+│   └── suyuqlik-va-gaz-mexanikasi/
+│       ├── fan.md, adabiyotlar/, namuna/
+│       └── talabalar/          ← N.Familiya_Ism/ (Familiya_Ism.pdf, _overleaf.zip, topshiriq.md, manba/)
 └── Kurs-ishi/                  ← git repo (GitHub'ga faqat shu ketadi)
-    ├── CLAUDE.md, qoidalar/, shablon/ (logo), dastur/
+    ├── CLAUDE.md, qoidalar/ (Word), shablon/ (logo), dastur/
     └── latex/                  ← LaTeX qoidalari, Codex ko'rsatmasi, topshiriq andozasi, shablon
 ```
 
@@ -78,28 +101,31 @@ kurs_ishi/                      ← shu papka (GitHub'ga KETMAYDI)
 
 - Talabalarning ismlari, matnlari, tayyor fayllari va adabiyotlar **hech qachon** `Kurs-ishi/`
   (repo) ichiga yozilmaydi. Repoga faqat umumiy narsalar kiradi: qoidalar, shablon, dastur.
-- Talaba papkasi: `N.Familiya_Ism` — N tartib raqami (mavjud papkalardagi eng katta raqam + 1),
+- Talaba papkasi: `N.Familiya_Ism` — N tartib raqami (**o'sha fanning** `talabalar/` papkasidagi eng katta raqam + 1),
   ism-familiya lotin harflarida, bosh harf bilan, apostrofsiz (masalan `3.Karimova_Nilufar`).
+  Bir talaba bir nechta fandan yozdirsa — har bir fanda alohida papka; `talabalar-royxati.md` da alohida qator.
 - Tayyor fayl: `Familiya_Ism.docx` — papkaning yuqori qismida. PDF'ni foydalanuvchi o'zi qo'yadi.
 - Claude'ning barcha ish fayllari `manba/` ichida — papkaning yuqori qismi toza qoladi.
 
 ## Yangi talaba (Claude nima qiladi)
 
 1. Anketadagi ma'lumotlar to'liqligini tekshir (Familiya Ism, guruh, fan, mavzu, rahbar); yetishmasa so'ra.
-2. `talabalar/N.Familiya_Ism/manba/` ni yarat (N = mavjud eng katta raqam + 1), `manba/malumot.md` ga
+2. Fanni aniqla ("TUZILMA" bo'limi): fan papkasi va ish turi. LaTeX bo'lsa — bundan keyin `Kurs-ishi/latex/README.md`.
+3. `word/<fan>/talabalar/N.Familiya_Ism/manba/` ni yarat (N = shu fandagi eng katta raqam + 1), `manba/malumot.md` ga
    anketani jadval (Maydon | Qiymat) qilib yoz (yozilmagan maydonlar uchun `yoriqnoma.md` standart qiymatlari).
-3. Adabiyotlarni AVTOMATIK tanla: `materiallar/adabiyotlar-royxati.md` dan fanga va mavzuga mos kitoblarni
-   va ularning bob/§ larini ko'rsat. Mos kitob yo'q yoki mazmuni "tekshirilmagan" bo'lsa — PDF mundarijasini
-   o'qib, ro'yxat faylini yangila. Ro'yxatda yo'q kitobni (masalan, Landau, Goldstein) papkada bor deb ATAMA.
-4. Bo'lim nomlari (2.1–2.3) berilmagan bo'lsa, mavzu va tanlangan bob/§ lar asosida taklif qil va foydalanuvchidan
+   `talabalar-royxati.md` ga qator qo'sh.
+4. Adabiyotlarni AVTOMATIK tanla: `word/<fan>/fan.md` dan mavzuga mos kitoblarni va ularning bob/§ larini ko'rsat.
+   Mos kitob yo'q yoki mazmuni "tekshirilmagan" bo'lsa — PDF mundarijasini o'qib, `fan.md` ni yangila.
+   `fan.md` da yo'q kitobni (masalan, Landau, Goldstein) papkada bor deb ATAMA.
+5. Bo'lim nomlari (2.1–2.3) berilmagan bo'lsa, mavzu va tanlangan bob/§ lar asosida taklif qil va foydalanuvchidan
    tasdiq ol (tasdiq kutib turma: taklifni `topshiriq.md` ga yoz, foydalanuvchi o'zgartirsa tuzatiladi).
-5. `topshiriq-andoza.md` bo'yicha `talabalar/N.Familiya_Ism/topshiriq.md` ni yoz.
-6. Foydalanuvchiga Codex ishga tushirish buyrug'ini ber (pastda) va nima kutilishini ayt.
+6. `word/topshiriq-andoza.md` bo'yicha `word/<fan>/talabalar/N.Familiya_Ism/topshiriq.md` ni yoz.
+7. Codex'ni ishga tushir (pastda) va nima kutilishini ayt.
 
 ### Codex buyrug'i (foydalanuvchi kompyuterida, `kurs_ishi` papkasida, PowerShell/terminal)
 
 ```
-codex exec -m gpt-6.1-sol -c model_reasoning_effort=high --sandbox workspace-write --skip-git-repo-check -o talabalar/N.Familiya_Ism/manba/codex-oxirgi-xabar.txt "Avval kurs_ishi/AGENTS.md ni to'liq o'qi, keyin talabalar/N.Familiya_Ism/topshiriq.md dagi vazifani AGENTS.md bo'yicha oxirigacha bajar."
+codex exec -m gpt-6.1-sol -c model_reasoning_effort=high --sandbox workspace-write --skip-git-repo-check -o word/<fan>/talabalar/N.Familiya_Ism/manba/codex-oxirgi-xabar.txt "Avval kurs_ishi/word/AGENTS.md ni to'liq o'qi, keyin word/<fan>/talabalar/N.Familiya_Ism/topshiriq.md dagi vazifani word/AGENTS.md bo'yicha oxirigacha bajar."
 ```
 
 - Model: `gpt-6.1-sol` (uzoq, takrorlanuvchi ishlar uchun narx/sifat nisbati; 2026-11-12 holatiga ko'ra rasmiy hujjat).
@@ -112,13 +138,13 @@ codex exec -m gpt-6.1-sol -c model_reasoning_effort=high --sandbox workspace-wri
 
 ### Codex tugagach (Claude nima qiladi)
 
-1. `talabalar/N.Familiya_Ism/manba/hisobot.md` ni o'qi; `Familiya_Ism.docx` borligini va fayllar joylashuvini tekshir
+1. `manba/hisobot.md` ni o'qi; `Familiya_Ism.docx` borligini va fayllar joylashuvini tekshir
    (docx papka tepasida, qolgani `manba/` ichida, `Kurs-ishi/` repoga hech narsa tushmagan: `git --no-optional-locks status`).
-   `manba/` da faqat AGENTS.md 3-bo'limidagi papkalar bo'lsin (`du -sh manba/*`): `muhit/`, o'rnatish fayllari,
-   kesh kabi ortiqcha narsa bo'lsa — o'chiriladi (namuna: 1–6-talabalar papkasi 3–9 MB).
+   `manba/` da faqat `word/AGENTS.md` 3-bo'limidagi papkalar bo'lsin (`du -sh manba/*`): `muhit/`, o'rnatish fayllari,
+   kesh kabi ortiqcha narsa bo'lsa — o'chiriladi (namuna: analitik mexanika talabalari papkasi 3–9 MB).
    Muhit eslatmasi (2026-11-12): foydalanuvchining Windows kompyuterida tizim Python'i bor, lekin python-docx/lxml/
-   pdfplumber/matplotlib, pandoc va LibreOffice o'rnatilmagan edi; 1–6-talabalar boshqa (Linux) muhitda yig'ilgan.
-   Bular tizimga bir marta o'rnatiladi, Codex o'zi o'rnatmaydi (AGENTS.md, 2-bo'lim).
+   pdfplumber/matplotlib, pandoc va LibreOffice o'rnatilmagan edi; dastlabki ishlar boshqa (Linux) muhitda yig'ilgan.
+   Bular tizimga bir marta o'rnatiladi, Codex o'zi o'rnatmaydi (`word/AGENTS.md`, 2-bo'lim).
    2026-11-12 dan o'rnatilgan: python-docx/lxml/pdfplumber/matplotlib (`pip --user`), pandoc
    (`%LOCALAPPDATA%\Pandoc`), LibreOffice (`C:\Program Files\LibreOffice\program`, foydalanuvchi PATH'iga qo'shilgan).
    Windows'da `soffice.exe` PDF tayyor bo'lmasdan qaytadi — `yigish.py` `soffice.com` ni ishlatadi.
@@ -135,16 +161,19 @@ codex exec -m gpt-6.1-sol -c model_reasoning_effort=high --sandbox workspace-wri
 
 ## Tuzatish (talaba o'zgartirish so'rasa)
 
-1. Foydalanuvchi nimani o'zgartirishni aytadi; Claude `talabalar/N.Familiya_Ism/tuzatish.md` ga aniq,
+1. Talabani `talabalar-royxati.md` dan top (bir talabaning bir nechta fani bo'lishi mumkin — qaysi fan ekanini aniqla).
+2. Foydalanuvchi nimani o'zgartirishni aytadi; Claude o'sha talaba papkasiga `tuzatish.md` — aniq,
    qisqa vazifa yozadi (qaysi bo'lim/qator, nima o'zgaradi).
-2. Buyruq yuqoridagidek, faqat oxirgi gapi: "AGENTS.md ni o'qi, keyin talabalar/N.Familiya_Ism/tuzatish.md dagi
-   tuzatishni AGENTS.md bo'yicha bajar."
-3. Codex faqat so'ralgan joyni `matn/` da o'zgartiradi, qayta yig'adi, `malumot.md` dagi tarixga sana bilan yozadi.
+3. Buyruq yuqoridagidek, faqat oxirgi gapi: "word/AGENTS.md ni o'qi, keyin word/<fan>/talabalar/N.Familiya_Ism/tuzatish.md
+   dagi tuzatishni word/AGENTS.md bo'yicha bajar."
+4. Codex faqat so'ralgan joyni `matn/` da o'zgartiradi, qayta yig'adi, `malumot.md` dagi tarixga sana bilan yozadi.
    Papkada PDF bo'lsa, foydalanuvchiga PDF'ni yangilash kerakligini eslat.
 
 ## Git bilan ishlash
 
 - Commit faqat `Kurs-ishi/` ichida, faqat umumiy qoidalar/dastur o'zgarganda.
+- Bu papkadagi `CLAUDE.md`, `AGENTS.md`, `word/AGENTS.md`, `talaba-anketa.md`, `word/topshiriq-andoza.md`, `*/<fan>/fan.md`
+  o'zgarsa — `Kurs-ishi/ish-tartibi/` dagi nusxasini ham yangila (talaba ismlarisiz) va commit qil (`Kurs-ishi/CLAUDE.md`).
 - Claude chat (Linux sandbox) dan GitHub'ga kirish yo'q — u yerda push'ni foydalanuvchi qiladi. Claude Code
   foydalanuvchi kompyuterida ishlasa, `git push` ishlaydi (2026-11-24 sinalgan); foydalanuvchi so'rasa Claude o'zi push qiladi.
 - Faqat o'qish uchun `git --no-optional-locks status/log` ishlat.
