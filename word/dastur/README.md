@@ -12,9 +12,12 @@ Qo'shimcha kalitlar (sinov bosqichida, 2026-12-11 — MathType obunasi tugagani 
 | Kalit | Nima qiladi |
 |---|---|
 | `--matshrift="STIX Two Math"` | formulalar Cambria Math o'rniga Times'ga o'xshash STIX Two Math shriftida (MathType ko'rinishiga yaqin). Shrift kompyuterda o'rnatilgan bo'lishi kerak: `kurs_ishi/word/shrift/shrift-ornatish.ps1` (shrift OFL litsenziyali, MiKTeX `stix2-otf` paketidan) |
-| `--displey` | alohida qatordagi formula Word'ning o'z raqamlangan formulasi (`formula#(n)`, `m:eqArr`) bo'lib yoziladi: kasr to'liq o'lchamda, yig'indi chegaralari ustida/ostida, raqam o'ng chetda. Odatiy usulda (tab bilan) Word formulani matn ichidagi kichik ko'rinishda chizadi |
+| `--displey` | alohida qatordagi formula chegarasiz 1×3 jadvalga qo'yiladi: o'rtadagi katakda formula o'z qatorida turgani uchun Word uni **displey** ko'rinishda chizadi (kasr to'liq o'lchamda, yig'indi chegaralari ustida/ostida), o'ng katakda raqam `(n)` — **oddiy matn**. Odatiy usulda (tab bilan) Word formulani matn ichidagi kichik ko'rinishda chizadi |
 
-LibreOffice `--displey` raqamini Word kabi chizmasligi mumkin — betlar to'lishini Word'da tekshir.
+Nega jadval: raqam formulaning ichida bo'lsa (Word'ning `formula#(n)` usuli), MathType "Convert Equations" uni
+formulaga qo'shib o'girishi mumkin. Jadvalda raqam formuladan tashqarida — MathType faqat formulani o'giradi,
+`mathtype_olcham.py` ham jadval ichidagi formulalarni kattalashtiradi.
+
 
 Kerak: python-docx, lxml, pdfplumber, pandoc (formulalar uchun), LibreOffice (`soffice`, PDF tekshiruvi uchun).
 

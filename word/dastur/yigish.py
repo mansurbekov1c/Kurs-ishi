@@ -8,8 +8,9 @@ Ishlatish:
     Qo'shimcha (sinov bosqichida, 2026-12-11):
       --matshrift="STIX Two Math"   formulalar shrifti (standart: Cambria Math); shrift kompyuterda
                                     o'rnatilgan bo'lishi kerak (kurs_ishi/word/shrift/shrift-ornatish.ps1)
-      --displey                     alohida formulalar Word'ning raqamlangan displey formulasi bo'lib
-                                    yoziladi: kasr to'liq o'lchamda, yig'indi chegaralari ustida/ostida
+      --displey                     alohida formula chegarasiz jadvalda: o'rtada displey formula (kasr to'liq
+                                    o'lchamda, yig'indi chegaralari ustida/ostida), o'ngda raqam oddiy matn —
+                                    MathType "Convert Equations" raqamni formulaga qo'shib yubormaydi
 
 Manba: <talaba_papkasi>/manba/malumot.md (anketa jadvali) va manba/matn/*.md (belgilash README.md da).
 Natija: <talaba_papkasi>/<Familiya_Ism>.docx, tekshiruv PDF va rasmlar: manba/tekshiruv/.
@@ -24,8 +25,10 @@ import tempfile
 
 from docx import Document
 from docx.enum.section import WD_SECTION
+from docx.enum.table import WD_CELL_VERTICAL_ALIGNMENT, WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_LINE_SPACING, WD_TAB_ALIGNMENT, WD_TAB_LEADER
 from docx.oxml import OxmlElement, parse_xml
+from docx.oxml.ns import nsdecls
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt
 from lxml import etree
@@ -47,7 +50,7 @@ SHRIFT = "Times New Roman"
 # Formulalar shrifti (OMML). Kompyuterda o'rnatilgan OpenType MATH shrifti bo'lishi kerak.
 # Buyruqda almashtirish: --matshrift="STIX Two Math"
 MATEMATIK_SHRIFT = "Cambria Math"
-# True: alohida formulalar Word'ning raqamlangan displey formulasi (formula#(n)) bo'lib yoziladi.
+# True: alohida formula chegarasiz jadvalda: o'rtada displey formula, o'ngda raqam (MathType'ga toza o'tadi).
 # Buyruqda: --displey
 DISPLEY = False
 ROMAN = {"I": 1, "II": 2, "III": 3, "IV": 4, "V": 5}
@@ -132,30 +135,12 @@ class Formulalar:
                 ll.set(f"{{{M_NS}}}val", "undOvr")
         return el
 
-    def displey(self, lat, n, olcham=28):
-        """Alohida qatordagi formula: <m:oMathPara> ichida eqArr + '#(n)' (Word 2016+ raqamlash)."""
-        el = self.element(lat, olcham)
+    def displey(self, lat, olcham=28):
+        """Alohida qatordagi formula: <m:oMathPara> — Word uni displey ko'rinishda chizadi
+        (kasr to'liq o'lchamda, yig'indi chegaralari ustida/ostida). Raqam formulaga KIRMAYDI:
+        MathType "Convert Equations" formulani toza o'girishi uchun u qo'shni katakda oddiy matn."""
         para = etree.Element(f"{{{M_NS}}}oMathPara")
-        om = etree.SubElement(para, f"{{{M_NS}}}oMath")
-        arr = etree.SubElement(om, f"{{{M_NS}}}eqArr")
-        # maxDist=1 — Word raqamni o'ng chetga shu sozlama bilan suradi (Word'ning o'zi yasagan XML'dan)
-        etree.SubElement(etree.SubElement(arr, f"{{{M_NS}}}eqArrPr"), f"{{{M_NS}}}maxDist").set(f"{{{M_NS}}}val", "1")
-        e = etree.SubElement(arr, f"{{{M_NS}}}e")
-        for bola in list(el):
-            e.append(bola)
-
-        def mr(ota, matn):
-            r = etree.SubElement(ota, f"{{{M_NS}}}r")
-            rpr = etree.SubElement(r, qn("w:rPr"))
-            f = etree.SubElement(rpr, qn("w:rFonts"))
-            for a in ("w:ascii", "w:hAnsi", "w:cs"):
-                f.set(qn(a), MATEMATIK_SHRIFT)
-            etree.SubElement(rpr, qn("w:sz")).set(qn("w:val"), str(olcham))
-            etree.SubElement(r, f"{{{M_NS}}}t").text = matn
-
-        mr(e, "#")                                   # Word'ning raqam ajratgichi
-        qavs = etree.SubElement(e, f"{{{M_NS}}}d")   # (n) — qavsli element
-        mr(etree.SubElement(qavs, f"{{{M_NS}}}e"), str(n))
+        para.append(self.element(lat, olcham))
         return para
 
 
@@ -397,11 +382,7 @@ class Quruvchi:
             elif t == "formula":
                 n += 1
                 if DISPLEY:
-                    # Word'ning o'z raqamlangan formulasi (formula#(n)): displey ko'rinish — kasr to'liq
-                    # o'lchamda, yig'indi chegaralari ustida/ostida (MathType kabi), raqam o'ng chetda.
-                    p = self.para(WD_ALIGN_PARAGRAPH.LEFT, False)
-                    p.paragraph_format.keep_together = True
-                    p._p.append(self.f.displey(b[1], n))
+                    self.displey_formula(b[1], n)
                     continue
                 p = self.para(WD_ALIGN_PARAGRAPH.LEFT, False)
                 ts = p.paragraph_format.tab_stops
@@ -418,6 +399,42 @@ class Quruvchi:
                 p = self.para(WD_ALIGN_PARAGRAPH.CENTER, False, 1.0, keyin=8)
                 self.run(p, f"{self.rasm[b[1]]}-rasm.", bold=True, size=12)
                 self.qator(p, " " + b[4], size=12)
+
+    def displey_formula(self, lat, n):
+        """Chegarasiz 1x3 jadval: [bo'sh | formula (o'rtada) | (n) (o'ng chetda)], eni = matn eni."""
+        chet = 1.5
+        eni = [chet, MATN_ENI - 2 * chet, chet]
+        t = self.doc.add_table(rows=1, cols=3)
+        t.alignment = WD_TABLE_ALIGNMENT.CENTER
+        t.autofit = False
+        tpr = t._tbl.tblPr
+        for eski in tpr.findall(qn("w:tblBorders")) + tpr.findall(qn("w:tblCellMar")):
+            tpr.remove(eski)
+        tpr.append(parse_xml(
+            f'<w:tblBorders {nsdecls("w")}>' + "".join(
+                f'<w:{c} w:val="nil"/>' for c in ("top", "left", "bottom", "right", "insideH", "insideV"))
+            + "</w:tblBorders>"))
+        tpr.append(parse_xml(f'<w:tblCellMar {nsdecls("w")}><w:left w:w="0" w:type="dxa"/>'
+                             '<w:right w:w="0" w:type="dxa"/></w:tblCellMar>'))
+        lay = OxmlElement("w:tblLayout")
+        lay.set(qn("w:type"), "fixed")
+        tpr.append(lay)
+        qator = t.rows[0]
+        trpr = qator._tr.get_or_add_trPr()
+        trpr.append(OxmlElement("w:cantSplit"))
+        for k, kat in enumerate(qator.cells):
+            kat.width = Cm(eni[k])
+            kat.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
+            pf = kat.paragraphs[0].paragraph_format
+            pf.first_line_indent = Cm(0)
+            pf.space_before, pf.space_after = Pt(0), Pt(0)
+            pf.keep_together = True
+        kat = qator.cells[1].paragraphs[0]
+        kat.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        kat._p.append(self.f.displey(lat))
+        kat = qator.cells[2].paragraphs[0]
+        kat.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+        kat.add_run(f"({n})")
 
     def saqla(self, yol):
         self.doc.save(yol)
