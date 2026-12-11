@@ -7,7 +7,7 @@
 |---|---|
 | Fan nomi (muqovada) | Analitik mexanika |
 | Anketada shunday yozilishi mumkin | Analitik mexanika |
-| Ish turi | **Word kurs ishi** (`.docx`) — `word/AGENTS.md`, `Kurs-ishi/qoidalar/yoriqnoma.md` |
+| Ish turi | **Word kurs ishi** (`.docx`) — `word/AGENTS.md`, `Kurs-ishi/word/yoriqnoma.md` |
 | Kitoblar | `word/analitik-mexanika/adabiyotlar/` |
 | Namuna (shakl) | `word/namuna/` |
 | Talabalar | `word/analitik-mexanika/talabalar/N.Familiya_Ism/` (raqamlash shu fan ichida, 1 dan) |

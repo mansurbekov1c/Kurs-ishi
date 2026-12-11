@@ -23,13 +23,14 @@ Qoidalardagi yo'llar kompyuterdagi `kurs_ishi/` papkasiga nisbatan yozilgan:
 
 | Qoidada yozilgan | Ma'nosi |
 |---|---|
-| `Kurs-ishi/...` | **shu repo** (masalan `Kurs-ishi/qoidalar/yoriqnoma.md` = repodagi `qoidalar/yoriqnoma.md`) |
+| `Kurs-ishi/...` | **shu repo** (masalan `Kurs-ishi/word/yoriqnoma.md` = repodagi `word/yoriqnoma.md`) |
 | `kurs_ishi/CLAUDE.md`, `word/AGENTS.md`, `word/topshiriq-andoza.md`, `talaba-anketa.md`, `<fan>/fan.md` | nusxalari repoda: `ish-tartibi/` papkasi (pastdagi jadval; `fan.md` → `ish-tartibi/fan-<fan>.md`) |
 | `word/<fan>/talabalar/N.Familiya_Ism/` | Word talabasining papkasi (kompyuterda, repoda yo'q) |
 | `latex/<fan>/talabalar/N.Familiya_Ism/` | LaTeX talabasining papkasi (kompyuterda) |
 | `word/<fan>/adabiyotlar/`, `word/namuna/`, `latex/<fan>/adabiyotlar/`, `latex/<fan>/namuna/` | kitoblar va namunalar (kompyuterda) |
 
-Tuzilma: avval ish turi (`word/` yoki `latex/`), ichida fan papkasi (`<fan>`). Hozirgi fanlar:
+Tuzilma: avval ish turi (`word/` yoki `latex/`), ichida fan papkasi (`<fan>`). Repo ham shunday: repodagi `word/`, `latex/` —
+qoidalar; kompyuterdagi `kurs_ishi/word/`, `kurs_ishi/latex/` — talabalar va kitoblar. Hozirgi fanlar:
 `word/analitik-mexanika`, `word/sonli-usullar`, `latex/suyuqlik-va-gaz-mexanikasi`. Fanni anketadagi nomidan
 `fan-<fan>.md` lardagi "Anketada shunday yozilishi mumkin" qatori bo'yicha aniqla; mos kelmasa foydalanuvchidan so'ra.
 
@@ -43,10 +44,10 @@ Repo: https://github.com/mansurbekov1c/Kurs-ishi — har bir faylni "raw" havola
 | № | Fayl | Nima uchun |
 |---|---|---|
 | 1 | `ish-tartibi/ish-papkasi.md` | umumiy tartib: yangi talaba, tuzatish, papka tuzilishi, natijani tekshirish |
-| 2 | `qoidalar/yoriqnoma.md` | **ASOSIY**: muqova, tuzilma, format, formulalar, rasmlar, adabiyotlar |
+| 2 | `word/yoriqnoma.md` | **ASOSIY**: muqova, tuzilma, format, formulalar, rasmlar, adabiyotlar |
 | 3 | `ish-tartibi/word-yozish-tartibi.md` | matnni yozish tartibi: so'z soni, masala shakli, chizmalar, tekshiruv |
-| 4 | `dastur/README.md` | matn belgilash (`#`, `$$ $$ {#nom}`, `!rasm`) va `.docx` yig'ish |
-| 5 | `qoidalar/sifat-tekshiruvi.md` | topshirishdan oldingi tekshiruv |
+| 4 | `word/dastur/README.md` | matn belgilash (`#`, `$$ $$ {#nom}`, `!rasm`) va `.docx` yig'ish |
+| 5 | `word/sifat-tekshiruvi.md` | topshirishdan oldingi tekshiruv |
 | 6 | `ish-tartibi/fan-<fan>.md` (`fan-analitik-mexanika.md`, `fan-sonli-usullar.md`) | qaysi kitob qaysi mavzuga, tayyor bibliografik satrlar |
 | 7 | `ish-tartibi/talaba-anketa.md`, `ish-tartibi/topshiriq-andoza.md` | talabadan nima so'raladi; topshiriq shakli |
 
@@ -58,11 +59,11 @@ Repo: https://github.com/mansurbekov1c/Kurs-ishi — har bir faylni "raw" havola
 | 2 | `latex/yoriqnoma.md` | **ASOSIY**: mustaqil ish shakli, muqova, tuzilma, rasmlar (rahbar talablari 2026-12-02) |
 | 3 | `latex/codex.md` | yozish tartibi: 15 masala, shart sxemalari, kompilyatsiya, tekshiruv |
 | 4 | `latex/shablon/README.md` + `latex/shablon/` dagi `.tex` fayllar | ish SHU shablondan boshlanadi |
-| 5 | `qoidalar/yoriqnoma.md` — faqat 11, 12-bo'limlar | adabiyot haqiqiyligi, til |
+| 5 | `word/yoriqnoma.md` — faqat 11, 12-bo'limlar | adabiyot haqiqiyligi, til |
 | 6 | `ish-tartibi/fan-suyuqlik-va-gaz-mexanikasi.md` | amaliy to'plam mavzulari (15 masala qaysi betda), darslik boblari |
 | 7 | `latex/topshiriq-andoza.md` | topshiriq shakli |
 
-Ustunlik: aniq talaba uchun yozilgan topshiriq > ish turining yoriqnomasi > umumiy `qoidalar/yoriqnoma.md`.
+Ustunlik: aniq talaba uchun yozilgan topshiriq > ish turining yoriqnomasi > umumiy `word/yoriqnoma.md` (11, 12-bo'limlar).
 
 ## 3. Ish tartibi (sen + foydalanuvchi)
 
@@ -79,7 +80,7 @@ Ustunlik: aniq talaba uchun yozilgan topshiriq > ish turining yoriqnomasi > umum
 5. **Hisob.** Masalalardagi har bir raqamli javobni o'zing (kod bilan) hisoblab tekshir; tekshira olmasang — ochiq ayt.
 6. **Yig'ish** — buyruqni foydalanuvchi o'z kompyuterida (`kurs_ishi` papkasida, PowerShell) ishga tushiradi:
    - chizmalar: `python word/<fan>/talabalar/N.Familiya_Ism/manba/chizmalar/<fayl>.py`
-   - Word: `python Kurs-ishi/dastur/yigish.py word/<fan>/talabalar/N.Familiya_Ism` — dastur har bir bet oxiridagi bo'sh joyni chiqaradi;
+   - Word: `python Kurs-ishi/word/dastur/yigish.py word/<fan>/talabalar/N.Familiya_Ism` — dastur har bir bet oxiridagi bo'sh joyni chiqaradi;
      foydalanuvchi natijani senga yuboradi, sen matnni moslaysan (`ish-papkasi.md` da LibreOffice/Word eslatmalari bor).
    - LaTeX: shablonni `manba/tex/` ga nusxalash, `asosiy.tex` → `main.tex`, `manba/tex/` ichida
      `xelatex -interaction=nonstopmode -halt-on-error main.tex` (2 marta). Yoki Overleaf (XeLaTeX) — `latex/shablon/README.md`.

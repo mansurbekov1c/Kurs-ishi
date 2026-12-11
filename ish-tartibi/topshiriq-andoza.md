@@ -9,7 +9,7 @@ talaba bermagan narsa uchun `yoriqnoma.md` dagi standart qiymat yoki "kitoblarda
 ---
 # Topshiriq — [Familiya Ism]
 
-Quyidagi vazifani `word/AGENTS.md` va `Kurs-ishi/qoidalar/yoriqnoma.md` bo'yicha to'liq bajar.
+Quyidagi vazifani `word/AGENTS.md` va `Kurs-ishi/word/yoriqnoma.md` bo'yicha to'liq bajar.
 Natija: `word/[fan]/talabalar/[N.Familiya_Ism]/[Familiya_Ism].docx` (25–28 bet, 3–5 rasm, haqiqiy Word formulalari).
 
 ## Talaba

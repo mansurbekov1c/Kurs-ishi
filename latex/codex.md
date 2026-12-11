@@ -11,7 +11,7 @@ barcha yo'llar `kurs_ishi/` ga nisbatan. `word/AGENTS.md` (Word kurs ishlari) bu
 ## 1. Boshlashdan oldin o'qi (to'liq)
 
 1. `Kurs-ishi/latex/yoriqnoma.md` — ASOSIY: mustaqil ish shakli, muqova, tuzilma, format, tekshiruv.
-2. `Kurs-ishi/qoidalar/yoriqnoma.md` — faqat 11 (adabiyotlar) va 12 (til) bo'limlari.
+2. `Kurs-ishi/word/yoriqnoma.md` — faqat 11 (adabiyotlar) va 12 (til) bo'limlari.
 3. `Kurs-ishi/latex/shablon/` — ish SHU shablondan boshlanadi: papkani butunligicha `manba/tex/` ga nusxala,
    `asosiy.tex` → `main.tex`, `malumot.tex` ni to'ldir (shablon `README.md` siga qara).
 4. `latex/<fan>/fan.md` (fan pasporti, kitoblar ro'yxati) va `latex/<fan>/namuna/` — kitoblar va namuna ish (shakl uchun).

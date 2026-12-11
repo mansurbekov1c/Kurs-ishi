@@ -3,8 +3,8 @@
 `yigish.py` talaba papkasidagi manba matn va chizmalardan tayyor `.docx` ni yig'adi.
 
 ```
-python3 Kurs-ishi/dastur/yigish.py word/<fan>/talabalar/N.Familiya_Ism          # to'liq: docx + PDF tekshiruvi
-python3 Kurs-ishi/dastur/yigish.py word/<fan>/talabalar/N.Familiya_Ism --tez    # faqat docx
+python3 Kurs-ishi/word/dastur/yigish.py word/<fan>/talabalar/N.Familiya_Ism          # to'liq: docx + PDF tekshiruvi
+python3 Kurs-ishi/word/dastur/yigish.py word/<fan>/talabalar/N.Familiya_Ism --tez    # faqat docx
 ```
 
 Kerak: python-docx, lxml, pdfplumber, pandoc (formulalar uchun), LibreOffice (`soffice`, PDF tekshiruvi uchun).

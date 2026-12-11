@@ -17,12 +17,15 @@ kompyuter yo'llari `C:\Users\<ism>` emas, `%LOCALAPPDATA%` / `$env:APPDATA` ko'r
 
 | Fayl | Mazmuni |
 |---|---|
-| `qoidalar/yoriqnoma.md` | **asosiy yo'riqnoma**: muqova, tuzilma, formatlash, formulalar, rasmlar, adabiyotlar |
-| `qoidalar/sifat-tekshiruvi.md` | topshirishdan oldingi tekshiruv |
-| `shablon/logo.png` | universitet logosi (muqova uchun) |
+| `word/yoriqnoma.md` | **Word kurs ishi — asosiy yo'riqnoma**: muqova, tuzilma, formatlash, formulalar, rasmlar, adabiyotlar (11, 12-bo'limlar LaTeX uchun ham umumiy) |
+| `word/sifat-tekshiruvi.md` | topshirishdan oldingi tekshiruv |
+| `word/dastur/` | `.docx` yig'uvchi dastur (`yigish.py`) va matn belgilash qo'llanmasi |
+| `word/shablon/logo.png` | universitet logosi (muqova uchun) |
 | `ish-tartibi/` | repodan tashqaridagi qoida fayllarining nusxalari (ism-familiyalarsiz; tuzilma 2026-12-11) |
 | `GEMINI.md` | Gemini (fayllarga kira olmaydigan AI) uchun o'qish tartibi va ish usuli |
 | `latex/` | **LaTeX ishlari** (alohida bo'lim, natija PDF): `latex/README.md` dan boshlanadi |
+
+**Repo tuzilmasi:** ish papkasi kabi tur bo'yicha — `word/` (Word kurs ishi) va `latex/` (LaTeX mustaqil ishi).
 
 **Ish papkasi tuzilmasi (2026-12-11 dan):** `kurs_ishi/word/<fan>/` va `kurs_ishi/latex/<fan>/` — avval ish turi, ichida fan;
 har bir fan papkasida `fan.md` (fan pasporti + kitoblar ro'yxati), `adabiyotlar/`, `namuna/`, `talabalar/N.Familiya_Ism/`
@@ -44,12 +47,12 @@ Gemini faqat repodagi nusxani ko'radi.
 ## Ish usuli
 
 - Matn `word/<fan>/talabalar/N.Familiya_Ism/manba/matn/` da bo'limlarga bo'lib yoziladi; .docx har doim shu manbadan
-  `dastur/` orqali qayta yig'iladi. Tayyor .docx qo'lda tahrirlanmaydi.
+  `word/dastur/` orqali qayta yig'iladi. Tayyor .docx qo'lda tahrirlanmaydi.
 - Formulalar Word'ning o'z formulasi (OMML) sifatida qo'yiladi, rasm sifatida emas.
 - Chizmalar kod orqali chiziladi; manba kodi talaba papkasidagi `manba/chizmalar/` da saqlanadi.
-- Har bir tayyor fayl `qoidalar/sifat-tekshiruvi.md` bo'yicha tekshiriladi.
+- Har bir tayyor fayl `word/sifat-tekshiruvi.md` bo'yicha tekshiriladi.
 
 ## Qoidalarni yangilash
 
-Foydalanuvchi yangi qoida aytsa yoki biror narsani tuzatsa, tegishli `qoidalar/*.md` faylga yoz
+Foydalanuvchi yangi qoida aytsa yoki biror narsani tuzatsa, tegishli qoida fayliga (`word/*.md` yoki `latex/*.md`) yoz
 va commit qil. Commit xabari qisqa, o'zbek tilida.

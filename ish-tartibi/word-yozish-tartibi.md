@@ -15,9 +15,9 @@ qabul qil va nima qilganingni `manba/hisobot.md` ga yoz.
 
 ## 1. Boshlashdan oldin o'qi (hech narsa yozishdan oldin, to'liq)
 
-1. `Kurs-ishi/qoidalar/yoriqnoma.md` — ASOSIY qoidalar (muqova, tuzilma, formatlash, formulalar, rasmlar, adabiyotlar).
-2. `Kurs-ishi/qoidalar/sifat-tekshiruvi.md` — topshirishdan oldingi tekshiruv.
-3. `Kurs-ishi/dastur/README.md` — Word yig'uvchi dastur va matn belgilash jadvali.
+1. `Kurs-ishi/word/yoriqnoma.md` — ASOSIY qoidalar (muqova, tuzilma, formatlash, formulalar, rasmlar, adabiyotlar).
+2. `Kurs-ishi/word/sifat-tekshiruvi.md` — topshirishdan oldingi tekshiruv.
+3. `Kurs-ishi/word/dastur/README.md` — Word yig'uvchi dastur va matn belgilash jadvali.
 4. `word/<fan>/fan.md` — shu fanning kitoblari ro'yxati, mazmuni, adabiyotlar ro'yxatiga yoziladigan tayyor satrlar.
 5. `word/<fan>/talabalar/N.Familiya_Ism/topshiriq.md` va `manba/malumot.md` — shu talabaning vazifasi.
 
@@ -70,7 +70,7 @@ buzilgan fayl "tayyor" hisoblanmaydi.
    Masalalardagi barcha raqamli natijalarni Python bilan hisoblab tekshir. Xulosa kamida 7 band.
    Til: o'zbek (lotin), ilmiy uslub; atamalar butun ishda bir xil; ruscha so'zlar yo'q;
    kirill kitoblardagi atamalarni o'zbek lotiniga o'gir.
-4. **Belgilash.** Matn `Kurs-ishi/dastur/README.md` dagi belgilash bo'yicha yoziladi. Muhimlari:
+4. **Belgilash.** Matn `Kurs-ishi/word/dastur/README.md` dagi belgilash bo'yicha yoziladi. Muhimlari:
    bitta xatboshi = bitta qator; bob `# I. Kirish`, bo'lim `## 2.1. Nomi`; matn ichidagi har bir
    matematik belgi `$...$` (LaTeX); alohida formula bitta qatorda `$$ ... $$ {#nom}`, havola `@eq:nom`;
    rasm `!rasm nom | fayl.png | eni_sm | Rasm nomi`, havola `@rasm:nom-rasm`; raqamni (formula, rasm)
@@ -79,7 +79,7 @@ buzilgan fayl "tayyor" hisoblanmaydi.
 5. **Chizmalar.** 3–5 ta (odatda 4) rasm, matplotlib bilan, 300 dpi, oq fon, rasm ichida sarlavha YO'Q,
    yozuvlar o'zbekcha lotin, shrift ≥ 12, `usetex` yo'q. Har biri matnda bir marta havola qilinib izohlanadi.
    Rasm kodi `manba/chizmalar/` da qoladi.
-6. **Yig'.** `kurs_ishi/` papkasidan: `python Kurs-ishi/dastur/yigish.py word/<fan>/talabalar/N.Familiya_Ism`
+6. **Yig'.** `kurs_ishi/` papkasidan: `python Kurs-ishi/word/dastur/yigish.py word/<fan>/talabalar/N.Familiya_Ism`
    (to'liq rejim). Dastur har bir bet oxiridagi bo'sh joyni chiqaradi; "to'lmagan" betlar uchun matnni
    (jumla qo'shish/qisqartirish, rasm o'rnini almashtirish) `manba/matn/` da tuzatib qayta yig' (5 martagacha).
 7. **Tekshir.** `sifat-tekshiruvi.md` bo'yicha. Qo'shimcha: har bir `@eq:` va `@rasm:` mavjud nomga ishora

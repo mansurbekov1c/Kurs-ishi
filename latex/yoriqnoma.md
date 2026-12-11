@@ -10,7 +10,7 @@ adabiyotlar ro'yxati yo'q, rasmlar). **2026-12-02:** rahbar izohlari va o'qituvc
 alohida kirish yo'q, rasmlar = masala SHARTI sxemasi, tartib shart → rasm → yechim, o'nli vergul.
 Uslub (rasmlar ko'rinishi) uchun asosiy namuna — "Gidrostatik bosim" (qabul qilingan). Namuna bilan farq qilsa, SHU fayl ustun.
 Bu yerda yozilmagan mazmun qoidalari (til, ilmiy uslub, adabiyotlar haqiqiyligi) — umumiy
-`qoidalar/yoriqnoma.md` (11, 12-bo'limlar) dan olinadi. Muqova, format va tuzilma — FAQAT shu fayldan.
+`Kurs-ishi/word/yoriqnoma.md` (11, 12-bo'limlar) dan olinadi. Muqova, format va tuzilma — FAQAT shu fayldan.
 
 ## 0. Ish turi
 

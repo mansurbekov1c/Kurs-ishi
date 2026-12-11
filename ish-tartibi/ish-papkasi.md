@@ -12,9 +12,9 @@ Uning nusxasi shu papkadagi `Kurs-ishi/` da turibdi — ishni shu nusxa bilan qi
 1. Shu faylni oxirigacha o'qi.
 2. Quyidagilarni to'liq o'qi:
    - `Kurs-ishi/CLAUDE.md` — umumiy qoidalar
-   - `Kurs-ishi/qoidalar/yoriqnoma.md` — kurs ishi qanday yoziladi (ASOSIY)
-   - `Kurs-ishi/qoidalar/sifat-tekshiruvi.md` — topshirishdan oldingi tekshiruv
-   - `Kurs-ishi/dastur/README.md` — Word faylni qanday yig'ish
+   - `Kurs-ishi/word/yoriqnoma.md` — kurs ishi qanday yoziladi (ASOSIY)
+   - `Kurs-ishi/word/sifat-tekshiruvi.md` — topshirishdan oldingi tekshiruv
+   - `Kurs-ishi/word/dastur/README.md` — Word faylni qanday yig'ish
    - `word/AGENTS.md` — Codex uchun ko'rsatma (Word); Codex nima qilishini bil
    - `talabalar-royxati.md` — kim, qaysi tur, qaysi fandan yozdirgan
 3. Foydalanuvchi yangi talaba bersa — "Yangi talaba" tartibi, mavjud talabani tuzatishni
@@ -24,9 +24,9 @@ Uning nusxasi shu papkadagi `Kurs-ishi/` da turibdi — ishni shu nusxa bilan qi
 
 Ish turi fanga bog'liq va ikkalasi butunlay alohida dunyo (dasturi, qoidasi, natijasi boshqa):
 
-- **`word/`** — Word kurs ishlari (natija `.docx`, `Kurs-ishi/dastur/yigish.py` bilan yig'iladi).
+- **`word/`** — Word kurs ishlari (natija `.docx`, `Kurs-ishi/word/dastur/yigish.py` bilan yig'iladi).
 - **`latex/`** — LaTeX mustaqil ishlari (natija PDF, so'ralsa Overleaf zip; MiKTeX/xelatex). LaTeX ishida yuqoridagi
-  2-banddagi Word fayllari (`dastur/README.md`, `word/AGENTS.md`) o'rniga **`Kurs-ishi/latex/README.md`** ni o'qi
+  2-banddagi Word fayllari (`Kurs-ishi/word/dastur/README.md`, `word/AGENTS.md`) o'rniga **`Kurs-ishi/latex/README.md`** ni o'qi
   va undagi tartibga amal qil. Word bo'limi papkalariga tegma.
 
 Har bir fan papkasi (`word/<fan>/`, `latex/<fan>/`) bir xil tuzilgan:
@@ -92,9 +92,10 @@ kurs_ishi/                      ← shu papka (GitHub'ga KETMAYDI)
 │   └── suyuqlik-va-gaz-mexanikasi/
 │       ├── fan.md, adabiyotlar/, namuna/
 │       └── talabalar/          ← N.Familiya_Ism/ (Familiya_Ism.pdf, _overleaf.zip, topshiriq.md, manba/)
-└── Kurs-ishi/                  ← git repo (GitHub'ga faqat shu ketadi)
-    ├── CLAUDE.md, qoidalar/ (Word), shablon/ (logo), dastur/
-    └── latex/                  ← LaTeX qoidalari, Codex ko'rsatmasi, topshiriq andozasi, shablon
+└── Kurs-ishi/                  ← git repo (GitHub'ga faqat shu ketadi; ichi ham tur bo'yicha)
+    ├── CLAUDE.md, GEMINI.md, README.md, ish-tartibi/ (shu papka fayllarining ismsiz nusxalari)
+    ├── word/                   ← Word qoidalari: yoriqnoma.md, sifat-tekshiruvi.md, dastur/ (yigish.py), shablon/ (logo)
+    └── latex/                  ← LaTeX qoidalari: README.md, yoriqnoma.md, codex.md, topshiriq-andoza.md, shablon/
 ```
 
 ## Asosiy qoidalar

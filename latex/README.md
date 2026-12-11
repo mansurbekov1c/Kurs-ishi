@@ -11,7 +11,7 @@ Word kurs ishlari tartibi (`kurs_ishi/CLAUDE.md`) bilan bir xil, faqat papkalar 
 | Kitoblar ro'yxati (fan pasporti) | `latex/<fan>/fan.md` |
 | Talabalar | `latex/<fan>/talabalar/N.Familiya_Ism/` (raqamlash har fanda alohida, 1 dan) |
 | Barcha talabalar jadvali | `kurs_ishi/talabalar-royxati.md` |
-| Qoidalar (repo) | `Kurs-ishi/latex/yoriqnoma.md` + umumiy `Kurs-ishi/qoidalar/yoriqnoma.md` |
+| Qoidalar (repo) | `Kurs-ishi/latex/yoriqnoma.md` + umumiy `Kurs-ishi/word/yoriqnoma.md` |
 | Codex ko'rsatmasi (repo) | `Kurs-ishi/latex/codex.md` (`latex/AGENTS.md` unga yo'naltiradi) |
 | Topshiriq andozasi (repo) | `Kurs-ishi/latex/topshiriq-andoza.md` |
 | LaTeX shablon (repo) | `Kurs-ishi/latex/shablon/asosiy.tex` (namunadan yasaladi) |
