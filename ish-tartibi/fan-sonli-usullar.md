@@ -38,4 +38,5 @@ Mavzu → kitob/bob (qisqa yo'l):
 - Oddiy differensial tenglamalar (Koshi): Ismatullayev VII; Isroilov 2-qism 8-bob.
 - Chegaraviy masalalar: Ismatullayev VIII; Isroilov 2-qism 9-bob.
 - Xususiy hosilali tenglamalar: Ismatullayev IX; Isroilov 2-qism 10-bob.
+- Adams usullari (ko'p qadamli): Isroilov 2-qism 8.4-§ (PDF 40–67: Adams ekstrapolyatsion/interpolyatsion, aproksimatsiya, turg'unlik, Simpson/turg'unmas usul misollari); Ismatullayev 7.3-§ (PDF 161–167: Nyutonning ikkinchi formulasi orqali, qoldiq had); Abdulhamidov PDF 124–147 (Pikar, Runge qoidasi, Adams formulasi, 24–32-mashqlar).
 - Mexanika bilan bog'liq mavzu (masalan, tebranish tenglamasini Runge–Kutta bilan yechish): Ismatullayev VII + Isroilov 2-qism 8-bob.
