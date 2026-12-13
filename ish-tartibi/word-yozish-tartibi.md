@@ -39,7 +39,7 @@ buzilgan fayl "tayyor" hisoblanmaydi.
 ## 3. Fayllar qayerga yoziladi (qat'iy)
 
 - Faqat shu talabaning papkasi `word/<fan>/talabalar/N.Familiya_Ism/` ichiga yoz:
-  - `manba/matn/` — matn bo'limlari (`01_kirish.md`, `02_1_....md`, `02_2_....md`, `02_3_....md`, `03_xulosa.md`, `04_adabiyotlar.md`);
+  - `manba/matn/` — matn bo'limlari (`01_kirish.md`, `02_1_....md`, `02_2_....md`, `02_3_....md`, reja 4 bo'limli bo'lsa `02_4_....md`, `03_xulosa.md`, `04_adabiyotlar.md`);
   - `manba/chizmalar/` — rasmlar (.png) va ularni chizadigan kod (.py);
   - `manba/hisob/` — mavzuda raqamli hisob bo'lsa, hisoblash kodi va natijalari;
   - `manba/manbalar.md` — qaysi ta'rif/formula/masala qaysi kitobdan (kitob, §/bo'lim, bet) va internet manbalari havolasi bilan;
@@ -63,7 +63,7 @@ buzilgan fayl "tayyor" hisoblanmaydi.
    Tarmoq yo'q bo'lsa — faqat berilgan kitoblardan foydalan. Hech qachon manbani, muallifni, yilni,
    sahifa raqamini yoki sitatani TO'QIMA. Aniq bilmasang — yozma. 8–10 manba talabini haqiqiy manba bilan
    bajara olmasang, kamroq yoz va hisobotda ochiq ayt.
-3. **Matn.** Hajm: butun ish 5000–5400 so'z (formulalarsiz), muqova bilan 25–28 bet:
+3. **Matn.** Hajm: butun ish 5000–5400 so'z (Word sanog'i), muqova bilan 25–28 bet (Word'da):
    kirish ~800, har bir bo'lim ~1400–1500, xulosa ~450 so'z. Tuzilma: `yoriqnoma.md` 5–7, 10-bo'lim.
    Har bir bo'limda 3–6 ta raqamlangan formula (hosil qilish bosqichlari bilan) va kamida 2 ta yechilgan
    masala: **Masala.** / **Berilgan:** / **Topish kerak:** / **Yechish:** / **Javob:** (har yorliq alohida xatboshi).
@@ -75,13 +75,18 @@ buzilgan fayl "tayyor" hisoblanmaydi.
    matematik belgi `$...$` (LaTeX); alohida formula bitta qatorda `$$ ... $$ {#nom}`, havola `@eq:nom`;
    rasm `!rasm nom | fayl.png | eni_sm | Rasm nomi`, havola `@rasm:nom-rasm`; raqamni (formula, rasm)
    dastur o'zi qo'yadi — sen yozma; adabiyot qatorlari `| ` bilan boshlanadi.
-   `II. Asosiy qism` sarlavhasi `02_1_...md` ning birinchi qatorida bo'ladi.
+   `II. Asosiy qism` sarlavhasi `02_1_...md` ning birinchi qatorida bo'ladi. Masala yechimidagi oraliq
+   hisoblar raqamsiz: `$$ ... $$ {-}`. Jadval `!jadval nom | Nomi` + `|| a | b |` qatorlar (havola `@jadval:nom`),
+   dastur kodi ```` ``` ```` ichida (faqat asosiy funksiyalar, `__main__` qismisiz).
 5. **Chizmalar.** 3–5 ta (odatda 4) rasm, matplotlib bilan, 300 dpi, oq fon, rasm ichida sarlavha YO'Q,
    yozuvlar o'zbekcha lotin, shrift ≥ 12, `usetex` yo'q. Har biri matnda bir marta havola qilinib izohlanadi.
    Rasm kodi `manba/chizmalar/` da qoladi.
 6. **Yig'.** `kurs_ishi/` papkasidan: `python Kurs-ishi/word/dastur/yigish.py word/<fan>/talabalar/N.Familiya_Ism`
    (to'liq rejim). Dastur har bir bet oxiridagi bo'sh joyni chiqaradi; "to'lmagan" betlar uchun matnni
    (jumla qo'shish/qisqartirish, rasm o'rnini almashtirish) `manba/matn/` da tuzatib qayta yig' (5 martagacha).
+   Bu o'lchov LibreOffice'niki — yakuniy o'lchov Word'da: `powershell -ExecutionPolicy Bypass -File
+   Kurs-ishi/word/dastur/word_olchov.ps1 "<to'liq yo'l>\Familiya_Ism.docx"` (Word o'rnatilgan bo'lsa; `--tez`
+   bilan yig'ib, Word'da to'lmagan betlarni tuzat). Word bo'lmasa — hisobotda "Word'da o'lchanmadi" deb yoz.
 7. **Tekshir.** `sifat-tekshiruvi.md` bo'yicha. Qo'shimcha: har bir `@eq:` va `@rasm:` mavjud nomga ishora
    qilsin; adabiyotlardagi har bir manba matnda ishlatilgan bo'lsin; bet soni 25–28; formulalar haqiqiy
    Word formulasi (OMML); 3–5 rasm, nomlari ostida.
@@ -90,8 +95,8 @@ buzilgan fayl "tayyor" hisoblanmaydi.
 
 ## 5. Eslatmalar
 
-- LibreOffice formulalarni 12 pt da chizadi, Word esa 14 pt da; bet to'lishi Word'da biroz farq qilishi mumkin.
-  Yakuniy tekshiruv va PDF'ni foydalanuvchi o'zi Word'da qiladi. Formulalarni MathType'ga ham u o'zi o'tkazadi
+- LibreOffice formulalarni 12 pt da chizadi, Word esa 14 pt da; Word'da bet soni 3 betgacha ko'p chiqishi mumkin
+  (2026-12-11 sinovi) — shuning uchun bet o'lchovi `word_olchov.ps1` bilan. Yakuniy ko'rik va PDF'ni foydalanuvchi qiladi. Formulalarni MathType'ga ham u o'zi o'tkazadi
   (kerak bo'lsa). Formulalar uslubi — `Kurs-ishi/word/yoriqnoma.md` 8-bo'lim (2026-12-11 dan STIX + jadval; `--eski` — eski uslub).
 - Talabaning ismi, matni va fayllari hech qachon GitHub repo (`Kurs-ishi/`) ga tushmasligi kerak.
 - Tuzatish vazifasida (`tuzatish.md`): avval `manba/malumot.md` va `manba/matn/` ni o'qi, faqat so'ralgan joyni

@@ -43,6 +43,7 @@ topilgan manbalarga** birgalikda tayanadi (11-bo'lim).
 - Rasm sig'may keyingi betga o'tib ketsa va oldingi betda bo'sh joy qolsa, rasm yoki matn
   o'rni almashtiriladi (rasmdan oldin/keyin matn qo'shiladi yoki ko'chiriladi).
 - Istisno: muqova, mundarija va oxirgi bet (adabiyotlar ro'yxati).
+- Bet soni va to'lishi **Word'da** o'lchanadi (LibreOffice 3 betgacha kam ko'rsatishi mumkin).
 
 ## 4. Muqova (yuqoridan pastga, hammasi markazda)
 
@@ -130,6 +131,9 @@ Javob: ...
 - Rasm ichiga sarlavha yozilmaydi — nomi faqat ostida.
 - Rasm va uning nomi bir betda turadi (bo'linmaydi).
 - Matnda har bir rasmga havola bo'ladi: "(2.1-rasm)".
+- Jadval nomi jadval **ustida**: `2.1-jadval. Nomi` (12 pt, qalin); sarlavha qatori har betda takrorlanadi.
+- Fan dasturlashni talab qilsa (masalan, sonli usullar), dastur kodi ramkali listing bo'ladi:
+  faqat asosiy funksiyalar, ~1 betdan oshmasin, kod oldidan va keyin matnda izohlanadi.
 
 ## 10. Xulosa
 

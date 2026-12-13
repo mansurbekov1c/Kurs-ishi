@@ -160,8 +160,11 @@ codex exec -m gpt-6.1-sol -c model_reasoning_effort=high --sandbox workspace-wri
    Shrift har bir kompyuterga bir marta o'rnatiladi: `word/shrift/shrift-ornatish.ps1` (haqiqiy terminalda; Claude ilovasi
    ichidan yozilgan %LOCALAPPDATA%/HKCU o'zgarishlari virtual bo'lib qoladi). Foydalanuvchi "muammo chiqdi, eski uslub"
    desa — darhol `--eski` bilan qayta yig'iladi, keyin `yigish.py` standarti va yoriqnoma 8-bo'lim qaytariladi.
-2. Hisobotdagi muammolar bo'lsa, `tuzatish.md` yoz va yangi buyruq ber. Bet to'lishi va formulalarni foydalanuvchi
-   Word'da tekshiradi (MathType kerak bo'lsa o'zi boshqa kompyuterda o'tkazadi; 2026-12 da MathType sinov muddati tugagan).
+2. Hisobotdagi muammolar bo'lsa, `tuzatish.md` yoz va yangi buyruq ber. Bet soni, bet to'lishi va so'z soni Word'da
+   o'lchanadi: `Kurs-ishi/word/dastur/word_olchov.ps1` (LibreOffice 2026-12-11 da 28 bet, Word 31 bet ko'rsatgan).
+   To'lmagan bet bo'lsa — rasmni kichraytirish/ko'chirish yoki matnni moslash, `--tez` bilan qayta yig'ib o'lchash.
+   Hujjat Word'da ochiq bo'lsa, avval yopiladi (fayl band bo'lsa yig'ilmaydi). Yakuniy ko'rik va F12 → PDF
+   foydalanuvchida (MathType kerak bo'lsa o'zi boshqa kompyuterda o'tkazadi; 2026-12 da MathType sinov muddati tugagan).
 3. Matnni o'zing qayta yozma; adabiyotlarni va raqamli natijalarni tanlab tekshirib, topilgan xatolarni foydalanuvchiga ayt.
 
 ## Tuzatish (talaba o'zgartirish so'rasa)
