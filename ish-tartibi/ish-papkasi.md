@@ -49,6 +49,10 @@ uchun `word/<fan>/` yoki `latex/<fan>/` ochiladi (papka nomi kichik harf, defis 
 
 ## ISH TAQSIMOTI (2026-11-12 dan): kurs ishini CODEX yozadi
 
+> **HOZIRGI HOLAT (2026-12-14): Codex (ChatGPT) obunasi TUGAGAN.** Codex ishga tushirilmaydi, `topshiriq.md`
+> va Codex buyrug'i yozilmaydi — talaba ishini (matn, masalalar, chizmalar, .docx/.tex, PDF, tekshiruv) Claude o'zi
+> shu qoidalar bo'yicha bajaradi. Quyidagi taqsimot obuna tiklanganda kuchga kiradi ("Codex qaytdi" desa — izoh olinadi).
+
 Foydalanuvchida Claude Pro tugagan; kurs ishining matnini, chizmalarini va .docx ni **Codex CLI**
 (ChatGPT Plus) tayyorlaydi. Claude'ning vazifasi: anketani tekshirish, talaba papkasini yaratish,
 adabiyotlarni tanlash, Codex uchun `topshiriq.md` yozish, foydalanuvchiga ishga tushirish buyrug'ini

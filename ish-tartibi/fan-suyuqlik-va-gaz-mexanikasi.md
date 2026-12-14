@@ -48,6 +48,9 @@ Bet raqamlari — PDF beti (mavzu boshi / "Mustaqil ishlash uchun masalalar" bos
 To'plamda YO'Q mavzular (masalalarni Claude darslik asosida tuzadi, foydalanuvchi tasdig'i bilan):
 - Laminar va turbulent oqim (Reynolds soni, Puazeyl, Darsi, Blazius/Altshul) — darslik 8.3–8.4 (260–268),
   9.1 (270–272), 10.1–10.4 (283–294). Faqat 12-mavzuning 10-masalasi Re_kr ga oid. Ishlangan: 3-talaba (2026-11-28).
+- Reynolds sonini hisoblash (xarakterli o'lcham, kritik qiymatlar, dinamik o'xshashlik) — darslik 9.1–9.3 (270–282);
+  281–282-betlardagi "Topshiriqlar" 1, 4, 5 masala sifatida ishlatiladi (javobsiz). Ishlangan: 5-talaba (2026-12-14),
+  3-talaba masalalari bilan takrorlanmasin (u yerda Puazeyl, Darsi, napor yo'qotilishi).
 
 Eslatma: namunadagi adabiyotlar (Loytsyanskiy, Kochin–Kibel–Roze, Chugayev, Lavrentyev–Shabat) bu papkada YO'Q —
 ular internetdan tekshirilib qo'shilgan. Ularni "papkada bor" deb atama; ishlatilsa, umumiy yoriqnoma 11-bo'lim

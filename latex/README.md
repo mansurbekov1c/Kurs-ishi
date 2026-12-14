@@ -34,6 +34,8 @@ Word kurs ishlari tartibi (`kurs_ishi/CLAUDE.md`) bilan bir xil, faqat papkalar 
 4. Bo'lim nomlari berilmagan bo'lsa taklif qil (topshiriqqa yoz, tasdiq kutib turma).
 5. `Kurs-ishi/latex/topshiriq-andoza.md` bo'yicha `latex/<fan>/talabalar/N.Familiya_Ism/topshiriq.md` ni yoz.
 6. Codex'ni ishga tushir (pastda), tugashini kut, natijani tekshir.
+   **2026-12-14 dan Codex obunasi tugagan:** 5–6-bandlar o'rniga ishni Claude o'zi `codex.md` tartibida
+   bajaradi (`topshiriq.md` yozilmaydi, qarorlar `manba/malumot.md` ga yoziladi).
 
 ### Codex buyrug'i (`kurs_ishi` papkasida — `latex/` da EMAS)
 
