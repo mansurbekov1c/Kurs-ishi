@@ -36,7 +36,7 @@ Mavzu → kitob/bob (qisqa yo'l):
 - Interpolyatsiya/yaqinlashtirish: Ismatullayev II; Isroilov 1-qism 5-bob; Abdulhamidov 6-bob.
 - Integrallash: Ismatullayev III; Abdulhamidov 7-bob (Isroilov 1-qism mundarijasidan tekshir).
 - Oddiy differensial tenglamalar (Koshi): Ismatullayev VII; Isroilov 2-qism 8-bob.
-- Chegaraviy masalalar: Ismatullayev VIII; Isroilov 2-qism 9-bob.
+- Chegaraviy masalalar (chekli ayirmalar/to'r usuli, haydash): Ismatullayev 8.1–8.4-§ (PDF 182–203: qo'yilish, Koshi masalasiga keltirish, 8.3-§ chekli-ayirmali metod va haydash, kollokatsiya/kichik kvadratlar/Galerkin, 1–4-misollar); Isroilov 2-qism 9-bob (PDF 77–103; 9.3-§ PDF 83–99: sxema, maksimum prinsipi, haydash va turg'unligi, yaqinlashish teoremasi, nochiziqli masala); Abdulhamidov 9-bob (PDF 149–167: chekli ayirmalar, otishma, haydash, iteratsiya, 1–3-misollar). Eslatma: Ismatullayev OCR matnida formulalar buzilgan; Abdulhamidov 2-misolida bir tomonlama ayirmalar ishlatilgan.
 - Xususiy hosilali tenglamalar: Ismatullayev IX; Isroilov 2-qism 10-bob.
 - Adams usullari (ko'p qadamli): Isroilov 2-qism 8.4-§ (PDF 40–67: Adams ekstrapolyatsion/interpolyatsion, aproksimatsiya, turg'unlik, Simpson/turg'unmas usul misollari); Ismatullayev 7.3-§ (PDF 161–167: Nyutonning ikkinchi formulasi orqali, qoldiq had); Abdulhamidov PDF 124–147 (Pikar, Runge qoidasi, Adams formulasi, 24–32-mashqlar).
 - Mexanika bilan bog'liq mavzu (masalan, tebranish tenglamasini Runge–Kutta bilan yechish): Ismatullayev VII + Isroilov 2-qism 8-bob.
